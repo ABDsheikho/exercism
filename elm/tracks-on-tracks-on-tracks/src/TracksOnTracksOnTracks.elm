@@ -1,6 +1,6 @@
 module TracksOnTracksOnTracks exposing (..)
 
-import List exposing (length, reverse, head)
+import List exposing (length, reverse)
 
 newList : List String
 newList = []
@@ -35,7 +35,7 @@ excitingList languages =
                 case xs of
                     [] ->
                         False
-                    xx::xxss ->
+                    xx::_ ->
                         xx == "Elm"
             else
                 False
