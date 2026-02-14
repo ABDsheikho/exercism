@@ -1,5 +1,6 @@
 module RolePlayingGame exposing (Player, castSpell, introduce, revive)
 
+import Basics exposing (max)
 
 type alias Player =
     { name : Maybe String
@@ -11,15 +12,36 @@ type alias Player =
 
 introduce : Player -> String
 introduce { name } =
-    Debug.todo "Please implement this function"
+    case name of
+        Nothing ->
+            "Mighty Magician"
+        Just someName ->
+            someName
 
 
 revive : Player -> Maybe Player
 revive player =
-    Debug.todo "Please implement this function"
+    if player.health > 0 then
+        Nothing
+    else 
+    if player.level >= 10 then
+        Just {player | health = 100, mana = Just 100}
+    else
+        Just {player | health = 100, mana = Nothing}
+
 
 
 castSpell : Int -> Player -> ( Player, Int )
 castSpell manaCost player =
-    Debug.todo "Please implement this function"
-
+    case player.mana of
+        Just mana ->
+            let
+                damage = 2 * manaCost
+                newMana = mana - manaCost
+            in
+            if newMana > 0 then
+                ( {player | mana = Just newMana} ,  damage )
+            else
+                ( player, 0 )
+        Nothing ->
+            ( {player | health = max (player.health  - manaCost) 0 }, 0 )
