@@ -19,24 +19,17 @@ sublist alist blist =
         aString = stringIt alist
         bString = stringIt blist
     in
-    case compare (List.length alist) (List.length blist) of
-        EQ ->
-            case compare alist blist of
-                EQ -> Equal
-                _ -> Unequal
-
-        LT ->
-            case String.contains aString bString of
-                True ->
-                    Sublist
-                False ->
-                    Unequal
-
-        GT ->
-            case String.contains bString aString of
-                True ->
-                    Superlist
-                False ->
-                    Unequal
-
-
+    case 
+        ( compare (List.length alist) (List.length blist) 
+        , String.contains aString bString
+        , String.contains bString aString
+        )
+    of
+        ( EQ, True, True ) ->
+            Equal
+        ( LT, True, _ ) ->
+            Sublist
+        ( GT, _, True ) ->
+            Superlist
+        _ ->
+            Unequal
