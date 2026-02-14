@@ -47,3 +47,5 @@ elm:
     iteration: 0
   grains:
     iteration: 0
+  hamming:
+    iteration: 0
