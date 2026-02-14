@@ -8,21 +8,22 @@ raindrops number =
         keywords = ["Pling", "Plang", "Plong"]
         -- I should've assert if gameNumbers has the same length as keywords
 
-        resList = mapGame number gameNumbers keywords
-        finalResult = String.concat resList
+        result =
+            mapGame number gameNumbers keywords |> String.concat
     in
-    if finalResult == "" then
+    if result == "" then
         String.fromInt number
     else
-        finalResult
+        result
 
 
 mapGame : Int -> List Int -> List String -> List String
 mapGame number gameNumbers keywords = 
-    -- I should've assert if gameNumbers has the same length as keywords
-    List.map3 fuzzBuzzLogic (
-            List.repeat (List.length gameNumbers) number
-            ) gameNumbers keywords
+    -- I should've assert if gameNumbers has the same length as keywordsz
+    let
+        numberListed = List.repeat (List.length gameNumbers) number
+    in
+    List.map3 fuzzBuzzLogic numberListed gameNumbers keywords
 
 
 fuzzBuzzLogic : Int -> Int -> String -> String
