@@ -272,3 +272,5 @@ fsharp:
     iteration: 0
   clock:
     iteration: 0
+  collatz-conjecture:
+    iteration: 0
