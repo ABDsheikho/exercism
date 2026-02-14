@@ -5,12 +5,15 @@ import GoSupport exposing (..)
 
 applyRules : Game -> Rule -> NonValidatingRule -> Rule -> Rule -> Game
 applyRules game oneStonePerPointRule captureRule libertyRule koRule =
-    case (oneStonePerPointRule game, libertyRule game, koRule game) of
-        (Err err, _, _) ->
-            {game | error = err}
-        (_, Err err, _) ->
-            {game | error = err}
-        (_, _, Err err) ->
-            {game | error = err}
-        _ ->
-            game |> captureRule |> changePlayer
+    let
+        check = 
+            game
+            |> oneStonePerPointRule
+            |> Result.andThen libertyRule
+            |> Result.andThen koRule
+    in
+    case check of
+        Err err ->
+            {game | error= err}
+        Ok gm ->
+            gm |> captureRule |> changePlayer
