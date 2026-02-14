@@ -72,7 +72,7 @@ elm:
   minesweeper:
     iteration: 1
   monster-attack:
-    iteration: 0
+    iteration: 1
   nucleotide-count:
     iteration: 0
   pangram:
