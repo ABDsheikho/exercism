@@ -165,7 +165,7 @@ go:
   card-tricks:
     iteration: 1
   cars-assemble:
-    iteration: 0
+    iteration: 1
   census:
     iteration: 0
   chessboard:
