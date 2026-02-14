@@ -135,3 +135,5 @@ elm:
     iteration: 0
   treasure-factory:
     iteration: 0
+  triangle:
+    iteration: 0
