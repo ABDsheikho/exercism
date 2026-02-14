@@ -296,3 +296,5 @@ fsharp:
     iteration: 0
   pizza-pricing:
     iteration: 0
+  reverse-string:
+    iteration: 0
