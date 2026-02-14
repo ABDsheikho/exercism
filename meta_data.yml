@@ -5,3 +5,5 @@ elm:
     iteration: 0
   all-your-base:
     iteration: 0
+  anagram:
+    iteration: 0
