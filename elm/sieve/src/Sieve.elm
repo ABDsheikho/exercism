@@ -18,11 +18,14 @@ recursiveSieve receiver limit numberList =
         [] ->
             receiver
         first :: reast ->
-            reast
-                |> (purgeList <|
-                        stepRange (first + first) limit first
-                   )
-                |> recursiveSieve (receiver ++ [ first ]) limit
+            if first ^ 2 > limit then
+                receiver ++ numberList
+            else
+                reast
+                    |> (purgeList <|
+                            stepRange (first + first) limit first
+                       )
+                    |> recursiveSieve (receiver ++ [ first ]) limit
 
 
 {-
