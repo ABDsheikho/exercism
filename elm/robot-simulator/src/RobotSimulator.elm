@@ -10,8 +10,8 @@ module RobotSimulator exposing
 
 -- a type that correspond to a direction property
 type Turn         -- maybe I've should call it orientation
-    = Right
-    | Left
+    = Clockwise
+    | CounterClockwise
 
 type Bearing
     = North
@@ -41,32 +41,31 @@ defaultRobot =
 turn : Bearing -> Turn -> Bearing
 turn bearing dir =
     case (bearing, dir) of
-    (North, Right) -> East
-    (North, Left) -> West
-    (East, Right) -> South
-    (East, Left) -> North
-    (South, Right) -> West
-    (South, Left) -> East
-    (West, Right) -> North
-    (West, Left) -> South
+    (North, Clockwise) -> East
+    (North, CounterClockwise) -> West
+    (East, Clockwise) -> South
+    (East, CounterClockwise) -> North
+    (South, Clockwise) -> West
+    (South, CounterClockwise) -> East
+    (West, Clockwise) -> North
+    (West, CounterClockwise) -> South
         
 
 turnRight : Robot -> Robot
 turnRight robot =
-    {robot | bearing= turn robot.bearing Right }
+    {robot | bearing= turn robot.bearing Clockwise }
 
 
 turnLeft : Robot -> Robot
 turnLeft robot =
-    {robot | bearing= turn robot.bearing Left }
+    {robot | bearing= turn robot.bearing CounterClockwise }
 
 -- prepare advance functionality
 
 calcCoordinates : Coordinates -> Bearing -> Coordinates
 calcCoordinates coordinates bearing =
     let
-        x = coordinates.x
-        y = coordinates.y
+        {x, y} = coordinates 
     in
     case bearing of
     North ->
@@ -100,9 +99,12 @@ action char =
 
 simulate : String -> Robot -> Robot
 simulate directions robot =
+    String.foldl action robot directions
+{-
     case (String.uncons directions) of
     Just (head, rest) ->
         action head robot
         |> simulate rest 
     Nothing ->
         robot
+-}
