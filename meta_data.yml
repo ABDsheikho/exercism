@@ -68,7 +68,7 @@ elm:
   matching-brackets:
     iteration: 1
   maze-maker:
-    iteration: 0
+    iteration: 1
   minesweeper:
     iteration: 0
   monster-attack:
