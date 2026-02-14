@@ -1,8 +1,13 @@
 package sorting
 
+import (
+	"fmt"
+	"strconv"
+)
+
 // DescribeNumber should return a string describing the number.
 func DescribeNumber(f float64) string {
-	panic("Please implement DescribeNumber")
+	return fmt.Sprintf("This is the number %.1f", f)
 }
 
 type NumberBox interface {
@@ -11,7 +16,7 @@ type NumberBox interface {
 
 // DescribeNumberBox should return a string describing the NumberBox.
 func DescribeNumberBox(nb NumberBox) string {
-	panic("Please implement DescribeNumberBox")
+	return fmt.Sprintf("This is a box containing the number %.1f", float64(nb.Number()))
 }
 
 type FancyNumber struct {
@@ -29,16 +34,31 @@ type FancyNumberBox interface {
 // ExtractFancyNumber should return the integer value for a FancyNumber
 // and 0 if any other FancyNumberBox is supplied.
 func ExtractFancyNumber(fnb FancyNumberBox) int {
-	panic("Please implement ExtractFancyNumber")
+	if _, ok := fnb.(FancyNumber); !ok {
+		return 0
+	}
+	num, _ := strconv.Atoi(fnb.Value())
+	return num
 }
 
 // DescribeFancyNumberBox should return a string describing the FancyNumberBox.
 func DescribeFancyNumberBox(fnb FancyNumberBox) string {
-	panic("Please implement DescribeFancyNumberBox")
+	val := float64(ExtractFancyNumber(fnb))
+	return fmt.Sprintf("This is a fancy box containing the number %.1f", val)
 }
 
 // DescribeAnything should return a string describing whatever it contains.
-func DescribeAnything(i any) string {
-	panic("Please implement DescribeAnything")
+func DescribeAnything(i interface{}) string {
+	switch val := i.(type) {
+	case int:
+		return DescribeNumber(float64(val))
+	case float64:
+		return DescribeNumber(val)
+	case NumberBox:
+		return DescribeNumberBox(val)
+	case FancyNumberBox:
+		return DescribeFancyNumberBox(val)
+	default:
+		return "Return to sender"
+	}
 }
-

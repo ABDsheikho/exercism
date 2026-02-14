@@ -213,7 +213,7 @@ go:
   sieve:
     iteration: 1
   sorting-room:
-    iteration: 0
+    iteration: 1
   sum-of-multiples:
     iteration: 0
   the-farm:
