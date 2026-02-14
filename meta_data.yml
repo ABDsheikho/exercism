@@ -218,3 +218,5 @@ go:
     iteration: 0
   the-farm:
     iteration: 0
+  triangle:
+    iteration: 0
