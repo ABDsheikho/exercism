@@ -14,53 +14,42 @@ triangleKind x y z =
         |> Result.andThen classifyTriangle
 
 
-validateLength : 
-    number 
-    -> number 
-    -> number 
+validateLength :
+    number
+    -> number
+    -> number
     -> Result String ( number, number, number )
 validateLength x y z =
-    let
-        isValidx = x > 0
-        isValidy = y > 0
-        isValidz = z > 0
-    in
-    case ( isValidx, isValidy, isValidz ) of
+    case ( x > 0, y > 0, z > 0 ) of
         ( True, True, True ) ->
             Ok ( x, y, z )
+
         _ ->
             Err "Invalid lengths"
 
 
-validateTriangle : 
-    ( number, number, number ) 
+validateTriangle :
+    ( number, number, number )
     -> Result String ( number, number, number )
 validateTriangle ( x, y, z ) =
-    let
-        sideOne = (x + y) >= z
-        sideTwo = (y + z) >= x
-        sideThree = (z + x) >= y
-    in
-    case ( sideOne, sideTwo, sideThree ) of
+    case ( (x + y) >= z, (y + z) >= x, (z + x) >= y ) of
         ( True, True, True ) ->
             Ok ( x, y, z )
+
         _ ->
             Err "Violates inequality"
 
 
-classifyTriangle : 
-    ( number, number, number ) 
+classifyTriangle :
+    ( number, number, number )
     -> Result String Triangle
 classifyTriangle ( x, y, z ) =
-    let
-        xToy = x == y
-        yToz = y == z
-        zTox = z == x
-    in
-    case ( xToy, yToz, zTox ) of
+    case ( x == y, y == z, z == x ) of
         ( True, True, True ) ->
             Ok Equilateral
+
         ( False, False, False ) ->
             Ok Scalene
+
         _ ->
             Ok Isosceles
