@@ -76,7 +76,7 @@ elm:
   nucleotide-count:
     iteration: 1
   pangram:
-    iteration: 0
+    iteration: 1
   paolas-prestigious-pizza:
     iteration: 0
   pascals-triangle:
