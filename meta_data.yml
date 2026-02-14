@@ -209,7 +209,7 @@ go:
   pascals-triangle:
     iteration: 1
   reverse-string:
-    iteration: 0
+    iteration: 1
   sieve:
     iteration: 0
   sorting-room:
