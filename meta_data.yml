@@ -51,3 +51,5 @@ elm:
     iteration: 0
   hello-world:
     iteration: 0
+  isogram:
+    iteration: 0
