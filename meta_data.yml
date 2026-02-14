@@ -170,3 +170,5 @@ go:
     iteration: 0
   chessboard:
     iteration: 0
+  collatz-conjecture:
+    iteration: 0
