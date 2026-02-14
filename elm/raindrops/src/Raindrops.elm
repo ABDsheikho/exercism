@@ -1,15 +1,13 @@
 module Raindrops exposing (raindrops)
 
+raindropNumbers = [3,5,7]
+raindropKeywords = ["Pling", "Plang", "Plong"]
 
 raindrops : Int -> String
 raindrops number =
     let
-        gameNumbers = [3,5,7]
-        keywords = ["Pling", "Plang", "Plong"]
-        -- I should've assert if gameNumbers has the same length as keywords
-
         result =
-            mapGame number gameNumbers keywords |> String.concat
+            mapGame raindropKeywords raindropNumbers number |> String.concat
     in
     if result == "" then
         String.fromInt number
@@ -17,17 +15,19 @@ raindrops number =
         result
 
 
-mapGame : Int -> List Int -> List String -> List String
-mapGame number gameNumbers keywords = 
+mapGame : List String -> List Int -> Int -> List String
+mapGame keywords gameNumbers number = 
     -- I should've assert if gameNumbers has the same length as keywordsz
     let
-        numberListed = List.repeat (List.length gameNumbers) number
+        nbs = List.length gameNumbers
     in
-    List.map3 fuzzBuzzLogic numberListed gameNumbers keywords
+    number
+    |> List.repeat nbs
+    |> List.map3 fuzzBuzzLogic keywords gameNumbers
 
 
-fuzzBuzzLogic : Int -> Int -> String -> String
-fuzzBuzzLogic numerator denominator keyword =
+fuzzBuzzLogic : String -> Int -> Int -> String
+fuzzBuzzLogic keyword denominator numerator =
     if remainderBy denominator numerator == 0 then
         keyword
     else
