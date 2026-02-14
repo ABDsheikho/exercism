@@ -85,3 +85,5 @@ elm:
     iteration: 0
   phone-number:
     iteration: 0
+  protein-translation:
+    iteration: 0
