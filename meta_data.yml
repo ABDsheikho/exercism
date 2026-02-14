@@ -120,7 +120,7 @@ elm:
   sublist:
     iteration: 1
   sum-of-multiples:
-    iteration: 0
+    iteration: 1
   ticket-please:
     iteration: 0
   tisbury-treasure-hunt:
