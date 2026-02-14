@@ -53,3 +53,5 @@ elm:
     iteration: 0
   isogram:
     iteration: 0
+  largest-series-product:
+    iteration: 0
