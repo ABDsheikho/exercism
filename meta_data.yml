@@ -207,7 +207,7 @@ go:
   party-robot:
     iteration: 1
   pascals-triangle:
-    iteration: 0
+    iteration: 1
   reverse-string:
     iteration: 0
   sieve:
