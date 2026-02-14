@@ -1,12 +1,9 @@
 module TisburyTreasureHunt exposing (..)
 
--- Consider defining a type alias for TreasureLocation,
 type alias TreasureLocation = (Int, Char)
 type alias Treasure = (String, TreasureLocation)
 type alias PlaceLocation = (Char, Int)
 type alias Place = (String, PlaceLocation)
--- Treasure, PlaceLocation and Place,
--- and using them in the function type annotations
 
 
 placeLocationToTreasureLocation : ( Char, Int ) -> ( Int, Char )
@@ -22,16 +19,12 @@ treasureLocationMatchesPlaceLocation placeLocation treasureLocation =
 
 
 countPlaceTreasures : Place -> List ( Treasure ) -> Int
-countPlaceTreasures place treasures =
-    let
-        (_, locs) = List.unzip treasures
-        treasurePlace = 
-            place
-            |> Tuple.second
-            |> treasureLocationMatchesPlaceLocation
-    in
-    locs
-    |> List.filter treasurePlace
+countPlaceTreasures (_, placeLocation) treasures =
+    treasures
+    |> List.map (\(_, treasureLocation) -> treasureLocation)  
+        -- this is equivalent to unzipping a List of tuples
+        -- but with ignoring the first part all together
+    |> List.filter (treasureLocationMatchesPlaceLocation placeLocation)
     |> List.length
 
 
