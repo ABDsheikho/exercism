@@ -57,4 +57,4 @@ mazeOfDepth depth =
             |> Random.andThen identity
 
     else
-        Random.lazy (\_ -> branch <| mazeOfDepth <| depth - 1)
+        branch <| Random.lazy (\_ -> mazeOfDepth <| depth - 1)
