@@ -197,7 +197,7 @@ go:
   matrix:
     iteration: 1
   meteorology:
-    iteration: 0
+    iteration: 1
   need-for-speed:
     iteration: 0
   pangram:
