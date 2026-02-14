@@ -367,3 +367,5 @@ zig:
     iteration: 0
   difference-of-squares:
     iteration: 0
+  hello-world:
+    iteration: 0
