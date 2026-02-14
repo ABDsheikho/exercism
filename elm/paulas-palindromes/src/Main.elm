@@ -22,19 +22,20 @@ import Html.Events exposing (onInput)
 
 
 main =
-    text "TODO: please implement main"
+    Browser.sandbox { init = init, update = update, view = view }
+
 
 
 
 -- MODEL
 
 
-type Model
-    = TODO
+type alias Model =
+    { content : String }
 
 
 init =
-    Debug.todo "Implement init function"
+    { content = "" }
 
 
 
@@ -42,12 +43,13 @@ init =
 
 
 type Msg
-    = TODO
+    = Change String
 
 
 update msg model =
-    -- TODO: replace this stub implementation of `update`
-    model
+    case msg of
+        Change txt ->
+            { model | content = txt }
 
 
 
@@ -55,5 +57,22 @@ update msg model =
 
 
 view model =
-    text "TODO: please implement view"
+    Html.div []
+        [ Html.input
+            [ Html.Attributes.placeholder "Text to reverse"
+            , Html.Attributes.value model.content
+            , Html.Events.onInput Change
+            ]
+            []
+        , Html.div [] [ Html.text (palindromeCheck model.content) ]
+        ]
 
+
+palindromeCheck : String -> String
+palindromeCheck txt =
+    case txt == String.reverse txt of
+        True ->
+            "This is a palindrome"
+
+        False ->
+            "Not a palindrome"

@@ -82,7 +82,7 @@ elm:
   pascals-triangle:
     iteration: 1
   paulas-palindromes:
-    iteration: 0
+    iteration: 1
   phone-number:
     iteration: 0
   protein-translation:
