@@ -34,6 +34,6 @@ removeCard index deck =
 evenCardCount : Array Int -> Int
 evenCardCount deck =
     let
-        evens = Array.filter (\number -> if modBy 2 number == 0 then True else False) deck
+        evens = Array.filter (\number -> modBy 2 number == 0) deck
     in
     Array.length evens
