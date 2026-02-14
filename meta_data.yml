@@ -22,7 +22,7 @@ elm:
   blorkemon-cards:
     iteration: 1
   bob:
-    iteration: 0
+    iteration: 1
   circular-buffer:
     iteration: 0
   collatz-conjecture:
