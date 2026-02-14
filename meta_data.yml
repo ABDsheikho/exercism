@@ -229,3 +229,5 @@ go:
 python:
   all-your-base:
     iteration: 0
+  bob:
+    iteration: 0
