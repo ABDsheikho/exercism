@@ -246,7 +246,7 @@ python:
   reverse-string:
     iteration: 1
   scrabble-score:
-    iteration: 0
+    iteration: 1
   space-age:
     iteration: 0
   square-root:
