@@ -1,10 +1,10 @@
 module HighScores
 
-let scores (values: int list) : int list = values
+let scores: int list -> int list = id
 
-let latest (values: int list) : int = List.last values
+let latest: int list -> int = List.last
 
-let personalBest (values: int list) : int = List.max values
+let personalBest: int list -> int = List.max
 
-let personalTopThree (values: int list) : int list = 
-    (List.sortDescending values)[0..2]
+let personalTopThree: int list -> int list = 
+    List.sortDescending >> List.truncate 3
