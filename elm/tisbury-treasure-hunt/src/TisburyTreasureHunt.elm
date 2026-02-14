@@ -1,26 +1,52 @@
 module TisburyTreasureHunt exposing (..)
 
 -- Consider defining a type alias for TreasureLocation,
+type alias TreasureLocation = (Int, Char)
+type alias Treasure = (String, TreasureLocation)
+type alias PlaceLocation = (Char, Int)
+type alias Place = (String, PlaceLocation)
 -- Treasure, PlaceLocation and Place,
 -- and using them in the function type annotations
 
 
 placeLocationToTreasureLocation : ( Char, Int ) -> ( Int, Char )
 placeLocationToTreasureLocation placeLocation =
-    Debug.todo "implement this function"
+    (Tuple.second placeLocation, Tuple.first placeLocation)
 
 
 treasureLocationMatchesPlaceLocation : ( Char, Int ) -> ( Int, Char ) -> Bool
 treasureLocationMatchesPlaceLocation placeLocation treasureLocation =
-    Debug.todo "implement this function"
+    placeLocation
+    |> placeLocationToTreasureLocation
+    |> (==) treasureLocation
 
 
-countPlaceTreasures : ( String, ( Char, Int ) ) -> List ( String, ( Int, Char ) ) -> Int
+countPlaceTreasures : Place -> List ( Treasure ) -> Int
 countPlaceTreasures place treasures =
-    Debug.todo "implement this function"
+    let
+        (_, locs) = List.unzip treasures
+        treasurePlace = 
+            place
+            |> Tuple.second
+            |> treasureLocationMatchesPlaceLocation
+    in
+    locs
+    |> List.filter treasurePlace
+    |> List.length
 
 
-specialCaseSwapPossible : ( String, TreasureLocation ) -> ( String, PlaceLocation ) -> ( String, TreasureLocation ) -> Bool
+specialCaseSwapPossible : Treasure -> Place -> Treasure -> Bool
 specialCaseSwapPossible ( foundTreasure, _ ) ( place, _ ) ( desiredTreasure, _ ) =
-    Debug.todo "implement this function"
-
+    case (foundTreasure, place, desiredTreasure) of
+    ("Brass Spyglass", "Abandoned Lighthouse", _) ->
+        True
+    ("Amethyst Octopus", _, "Crystal Crab") ->
+        True
+    ("Amethyst Octopus", "Stormy Breakwater", "Glass Starfish") ->
+        True
+    ("Vintage Pirate Hat", "Harbor Managers Office", "Model Ship in Large Bottle") ->
+        True
+    ("Vintage Pirate Hat", "Harbor Managers Office", "Antique Glass Fishnet Float") ->
+        True
+    _ ->
+        False
