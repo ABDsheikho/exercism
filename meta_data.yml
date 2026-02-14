@@ -294,3 +294,5 @@ fsharp:
     iteration: 0
   perfect-numbers:
     iteration: 0
+  pizza-pricing:
+    iteration: 0
