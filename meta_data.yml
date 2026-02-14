@@ -349,3 +349,6 @@ csharp:
     iteration: 1
   triangle:
     iteration: 2
+c:
+  collatz-conjecture:
+    iteration: 0
