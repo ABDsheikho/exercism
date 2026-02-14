@@ -1,9 +1,20 @@
 module LuciansLusciousLasagna
 
-// TODO: define the 'expectedMinutesInOven' binding
 
-// TODO: define the 'remainingMinutesInOven' function
+let expectedMinutesInOven = 40
 
-// TODO: define the 'preparationTimeInMinutes' function
 
-// TODO: define the 'elapsedTimeInMinutes' function
+let remainingMinutesInOven minutes =
+    expectedMinutesInOven - minutes
+
+
+let minutesForOneLayer = 2
+
+
+let preparationTimeInMinutes layers =
+    minutesForOneLayer * layers
+
+
+let elapsedTimeInMinutes layers minutes =
+    preparationTimeInMinutes layers
+        |> (+) minutes

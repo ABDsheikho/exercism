@@ -289,7 +289,7 @@ fsharp:
   log-levels:
     iteration: 1
   lucians-luscious-lasagna:
-    iteration: 0
+    iteration: 1
   nth-prime:
     iteration: 0
   perfect-numbers:
