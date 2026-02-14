@@ -174,3 +174,5 @@ go:
     iteration: 0
   difference-of-squares:
     iteration: 0
+  election-day:
+    iteration: 0
