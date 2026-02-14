@@ -11,3 +11,5 @@ elm:
     iteration: 0
   armstrong-numbers:
     iteration: 0
+  atbash-cipher:
+    iteration: 0
