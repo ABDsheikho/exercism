@@ -1,34 +1,41 @@
 class RemoteControlCar
 {
-    // TODO: define the constructor for the 'RemoteControlCar' class
+    public readonly int Speed;
+    public readonly int BatteryDrains;
+    public int CrossedDistance { get; private set; } = 0;
+    public int BatteryPer { get; private set; } = 100;
 
-    public bool BatteryDrained()
+    public RemoteControlCar(int speed, int batteryDrains)
     {
-        throw new NotImplementedException("Please implement the RemoteControlCar.BatteryDrained() method");
-    }
-
-    public int DistanceDriven()
-    {
-        throw new NotImplementedException("Please implement the RemoteControlCar.DistanceDriven() method");
+        this.Speed = speed;
+        this.BatteryDrains = batteryDrains;
     }
 
     public void Drive()
     {
-        throw new NotImplementedException("Please implement the RemoteControlCar.Drive() method");
+        if (!this.BatteryDrained())
+        {
+            this.CrossedDistance += this.Speed;
+            this.BatteryPer -= this.BatteryDrains;
+        }
     }
 
-    public static RemoteControlCar Nitro()
-    {
-        throw new NotImplementedException("Please implement the (static) RemoteControlCar.Nitro() method");
-    }
+    public bool BatteryDrained() => this.BatteryPer < this.BatteryDrains;
+
+    public int DistanceDriven() => this.CrossedDistance;
+
+    public static RemoteControlCar Nitro() => new RemoteControlCar(50, 4);
 }
 
 class RaceTrack
 {
-    // TODO: define the constructor for the 'RaceTrack' class
+    public readonly int Distance;
 
-    public bool TryFinishTrack(RemoteControlCar car)
+    public RaceTrack(int distance)
     {
-        throw new NotImplementedException("Please implement the RaceTrack.TryFinishTrack() method");
+        this.Distance = distance;
     }
+
+    public bool TryFinishTrack(RemoteControlCar car) =>
+        this.Distance * car.BatteryDrains <= car.BatteryPer * car.Speed;
 }
