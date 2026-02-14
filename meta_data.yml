@@ -157,7 +157,7 @@ go:
   binary-search:
     iteration: 1
   bird-watcher:
-    iteration: 1
+    iteration: 2
   blackjack:
     iteration: 1
   booking-up-for-beauty:

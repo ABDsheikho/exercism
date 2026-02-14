@@ -17,7 +17,7 @@ func BirdsInWeek(birdsPerDay []int, week int) int {
 	counter := 0
 	start := (week - 1) * daysPerWeek
 	end := start + daysPerWeek
-	for i := start; i <= end && i < len(birdsPerDay); i++ {
+	for i := start; i < end && i < len(birdsPerDay); i++ {
 		counter += birdsPerDay[i]
 	}
 	return counter
