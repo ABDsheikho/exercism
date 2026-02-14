@@ -1,7 +1,17 @@
 module LogLevels
 
-let message (logLine: string): string = failwith "Please implement the 'message' function"
+open System.Text.RegularExpressions
 
-let logLevel(logLine: string): string = failwith "Please implement the 'logLevel' function"
+let pattern = 
+    Regex("\[(\w+)\]:\s+(.*)")
 
-let reformat(logLine: string): string = failwith "Please implement the 'reformat' function"
+let message (logLine: string): string = 
+    pattern.Match(logLine).Groups[2].Value.Trim()
+
+let logLevel(logLine: string): string = 
+    pattern.Match(logLine).Groups[1].Value.ToLower()
+
+let reformat(logLine: string): string =
+    let lvl = logLevel logLine
+    let msg = message logLine
+    sprintf $"{msg} ({lvl})"
