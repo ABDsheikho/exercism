@@ -13,62 +13,94 @@ module ComplexNumbers exposing
     , sub
     )
 
+import Basics exposing (sqrt, cos, sin, e)
 
-type Complex
-    = Todo
+type alias Complex
+    = { re : Float, im : Float }
 
 
 fromPair : ( Float, Float ) -> Complex
 fromPair pair =
-    Debug.todo "Please implement fromPair."
+    let
+        (re, im) = pair
+    in
+    Complex re im
 
 
 fromReal : Float -> Complex
 fromReal float =
-    Debug.todo "Please implement fromReal."
+    let
+        re = float
+        im = 0.0
+    in
+    Complex re im
 
 
 real : Complex -> Float
 real z =
-    Debug.todo "Please implement real."
+    z.re
 
 
 imaginary : Complex -> Float
 imaginary z =
-    Debug.todo "Please implement imaginary."
+    z.im
 
 
 conjugate : Complex -> Complex
 conjugate z =
-    Debug.todo "Please implement conjugate."
+    let
+        newIm = -1 * z.im
+    in
+    {z | im = newIm}
 
 
 abs : Complex -> Float
 abs z =
-    Debug.todo "Please implement abs."
+    sqrt (z.re^2 + z.im^2)
 
 
 add : Complex -> Complex -> Complex
 add z1 z2 =
-    Debug.todo "Please implement add."
+    let
+        re = z1.re + z2.re
+        im = z1.re + z1.re
+    in
+    Complex re im
 
 
 sub : Complex -> Complex -> Complex
 sub z1 z2 =
-    Debug.todo "Please implement sub."
+    let
+        re = z1.re - z2.re
+        im = z1.re - z1.re
+    in
+    Complex re im
 
 
 mul : Complex -> Complex -> Complex
 mul z1 z2 =
-    Debug.todo "Please implement mul."
+    let
+        re = (z1.re * z2.re) - (z1.im * z2.im)
+        im = (z1.re * z2.im) + (z1.im * z2.re)
+    in
+    Complex re im
 
 
 div : Complex -> Complex -> Complex
 div z1 z2 =
-    Debug.todo "Please implement div."
+    let
+        re = (z1.re * z2.re + z1.im * z2.im)/(z2.re^2 + z2.im^2)
+        im = (z1.im * z2.re - z1.re * z2.im)/(z2.re^2 + z2.im^2)
+    in
+    Complex re im
 
 
 exp : Complex -> Complex
 exp z =
-    Debug.todo "Please implement exp."
-
+    let
+        re = cos(z.im)
+        im = sin(z.im)
+        z1 = fromReal (e^z.re)
+        z2 = Complex re im 
+    in
+    mul z1 z2
