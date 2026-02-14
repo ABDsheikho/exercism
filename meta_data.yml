@@ -102,7 +102,7 @@ elm:
   roman-numerals:
     iteration: 1
   run-length-encoding:
-    iteration: 0
+    iteration: 1
   scrabble-score:
     iteration: 0
   secure-treasure-chest:
