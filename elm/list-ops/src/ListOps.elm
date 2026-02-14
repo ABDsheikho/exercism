@@ -12,40 +12,57 @@ module ListOps exposing
 
 length : List a -> Int
 length list =
-    Debug.todo "Please implement this function"
+    foldl (\_ count -> count + 1) 0 list
 
 
 reverse : List a -> List a
 reverse list =
-    Debug.todo "Please implement this function"
+    foldl (::) [] list
 
 
 foldl : (a -> b -> b) -> b -> List a -> b
 foldl f acc list =
-    Debug.todo "Please implement this function"
+    case list of
+        [] ->
+            acc
+
+        head :: tail ->
+            (f head acc |> foldl f)
+                tail
 
 
 foldr : (a -> b -> b) -> b -> List a -> b
 foldr f acc list =
-    Debug.todo "Please implement this function"
+    reverse list
+        |> foldl f acc
 
 
 map : (a -> b) -> List a -> List b
 map f list =
-    Debug.todo "Please implement this function"
+    foldr (\val acc -> f val :: acc) [] list
 
 
 filter : (a -> Bool) -> List a -> List a
 filter f list =
-    Debug.todo "Please implement this function"
+    foldr
+        (\val acc ->
+            if f val then
+                val :: acc
+
+            else
+                acc
+        )
+        []
+        list
 
 
 append : List a -> List a -> List a
 append xs ys =
-    Debug.todo "Please implement this function"
+    foldr (::) ys xs
 
 
 concat : List (List a) -> List a
 concat list =
-    Debug.todo "Please implement this function"
-
+    foldl (\lst acc -> append acc lst) [] list
+    -- or I can do
+    -- foldr append [] list
