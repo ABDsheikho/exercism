@@ -9,7 +9,7 @@ raindrops number =
         -- I should've assert if gameNumbers has the same length as keywords
 
         resList = mapGame number gameNumbers keywords
-        finalResult = String.join "" resList
+        finalResult = String.concat resList
     in
     if finalResult == "" then
         String.fromInt number
