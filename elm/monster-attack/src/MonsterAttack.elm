@@ -53,9 +53,8 @@ attack2 monsterDamage =
 
 
 attack3 : MonsterDamage -> MonsterDamage
-attack3 monsterDamage =
-    let
-        combo = attackWithSword2 5 >> attackWithClaw2 1 
-              >> attackWithClaw2 1 >> attackWithSword2 5
-    in
-    combo monsterDamage
+attack3 =
+    attackWithSword2 5
+        >> attackWithClaw2 1
+        >> attackWithClaw2 1
+        >> attackWithSword2 5
