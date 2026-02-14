@@ -21,10 +21,8 @@ addCard newCard deck =
 removeCard : Int -> Array Int -> Array Int
 removeCard index deck =
     deck
-    |> Array.toIndexedList
-    |> List.filter ( (\v (idx, _) -> idx /= v) index )
-    |> List.map (\(_, v) -> v)
-    |> Array.fromList
+    |> Array.slice (index+1) (Array.length deck)
+    |> Array.append (Array.slice 0 index deck)
 
 
 evenCardCount : Array Int -> Int
