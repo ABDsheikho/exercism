@@ -175,7 +175,7 @@ go:
   difference-of-squares:
     iteration: 1
   election-day:
-    iteration: 0
+    iteration: 1
   expenses:
     iteration: 0
   grains:
