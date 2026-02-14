@@ -191,7 +191,7 @@ go:
   lasagna:
     iteration: 1
   lasagna-master:
-    iteration: 0
+    iteration: 1
   logs-logs-logs:
     iteration: 0
   matrix:

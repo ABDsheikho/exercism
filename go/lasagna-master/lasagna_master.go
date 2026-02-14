@@ -1,18 +1,43 @@
 package lasagna
 
-// TODO: define the 'PreparationTime()' function
+// Preparation Time computes the preparation time needed to prepare lasagna
+// layers according to an average preparation time for one layer.
+func PreparationTime(layers []string, avgTimePerLayer int) int {
+	if avgTimePerLayer == 0 {
+		return len(layers) * 2
+	}
+	return len(layers) * avgTimePerLayer
+}
 
-// TODO: define the 'Quantities()' function
+const gramsPerNoodles int = 50
+const litersPerSauce float64 = 0.2
 
-// TODO: define the 'AddSecretIngredient()' function
+// Quantities computes the amount of noodles and souce needed for the
+// lasagna dish in grams and liters, respectively.
+func Quantities(layers []string) (noodles int, sauce float64) {
+	for _, val := range layers {
+		if val == "noodles" {
+			noodles++
+		}
+		if val == "sauce" {
+			sauce++
+		}
+	}
+	return noodles * gramsPerNoodles, sauce * litersPerSauce
+}
 
-// TODO: define the 'ScaleRecipe()' function
+// AddSecretIngredient adds the secret ingredient from friend's recipe
+// into your recipe.
+func AddSecretIngredient(friendRecipe, myRecipe []string) {
+	myRecipe[len(myRecipe)-1] = friendRecipe[len(friendRecipe)-1]
+}
 
-// Your first steps could be to read through the tasks, and create
-// these functions with their correct parameter lists and return types.
-// The function body only needs to contain `panic("")`.
-//
-// This will make the tests compile, but they will fail.
-// You can then implement the function logic one by one and see
-// an increasing number of tests passing as you implement more
-// functionality.
+// ScaleRecipe takes reicpe portions that are made for two people,
+// and scale them into any number of people.
+func ScaleRecipe(amountsPerTwo []float64, scale int) []float64 {
+	scaledPortions := make([]float64, len(amountsPerTwo))
+	for idx, val := range amountsPerTwo {
+		scaledPortions[idx] = val * float64(scale) / 2.0
+	}
+	return scaledPortions
+}
