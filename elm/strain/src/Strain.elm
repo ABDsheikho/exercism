@@ -3,10 +3,11 @@ module Strain exposing (discard, keep)
 
 keep : (a -> Bool) -> List a -> List a
 keep predicate list =
-    Debug.todo "Please implement this function"
+    List.partition predicate list
+        |> Tuple.first
 
 
 discard : (a -> Bool) -> List a -> List a
 discard predicate list =
-    Debug.todo "Please implement this function"
-
+    List.partition predicate list
+        |> Tuple.second
