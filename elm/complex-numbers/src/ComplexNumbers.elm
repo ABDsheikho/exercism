@@ -63,7 +63,7 @@ add : Complex -> Complex -> Complex
 add z1 z2 =
     let
         re = z1.re + z2.re
-        im = z1.re + z1.re
+        im = z1.im + z2.im
     in
     Complex re im
 
@@ -72,7 +72,7 @@ sub : Complex -> Complex -> Complex
 sub z1 z2 =
     let
         re = z1.re - z2.re
-        im = z1.re - z1.re
+        im = z1.im - z2.im
     in
     Complex re im
 
