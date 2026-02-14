@@ -151,7 +151,7 @@ go:
   airport-robot:
     iteration: 1
   animal-magic:
-    iteration: 0
+    iteration: 1
   annalyns-infiltration:
     iteration: 0
   binary-search:
