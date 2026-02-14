@@ -29,3 +29,5 @@ elm:
     iteration: 0
   complex-numbers:
     iteration: 0
+  custom-set:
+    iteration: 0
