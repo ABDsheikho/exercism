@@ -230,7 +230,7 @@ python:
   all-your-base:
     iteration: 1
   bob:
-    iteration: 0
+    iteration: 1
   collatz-conjecture:
     iteration: 0
   difference-of-squares:
