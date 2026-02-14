@@ -122,7 +122,7 @@ elm:
   sum-of-multiples:
     iteration: 1
   ticket-please:
-    iteration: 0
+    iteration: 1
   tisbury-treasure-hunt:
     iteration: 0
   top-scorers:
