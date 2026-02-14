@@ -75,3 +75,5 @@ elm:
     iteration: 0
   nucleotide-count:
     iteration: 0
+  pangram:
+    iteration: 0
