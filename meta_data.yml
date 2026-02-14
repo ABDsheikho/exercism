@@ -70,7 +70,7 @@ elm:
   maze-maker:
     iteration: 1
   minesweeper:
-    iteration: 0
+    iteration: 1
   monster-attack:
     iteration: 0
   nucleotide-count:
