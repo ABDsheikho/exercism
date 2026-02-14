@@ -293,7 +293,7 @@ fsharp:
   nth-prime:
     iteration: 2
   perfect-numbers:
-    iteration: 1
+    iteration: 2
   pizza-pricing:
     iteration: 1
   reverse-string:
