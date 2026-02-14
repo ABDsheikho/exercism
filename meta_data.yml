@@ -232,7 +232,7 @@ python:
   bob:
     iteration: 2
   collatz-conjecture:
-    iteration: 1
+    iteration: 2
   difference-of-squares:
     iteration: 1
   guidos-gorgeous-lasagna:
