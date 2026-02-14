@@ -7,7 +7,7 @@ import (
 	"errors"
 )
 
-var BoundaryError error = errors.New("Arguments are out off boundaries.")
+var ErrorOutOffBoundary error = errors.New("arguments are out off boundaries")
 
 func Triangle(n int) [][]int {
 	if n == 1 {
@@ -17,7 +17,7 @@ func Triangle(n int) [][]int {
 		return [][]int{{1}, {1, 1}}
 	}
 	tri := make([][]int, n)
-	for idx, _ := range tri {
+	for idx := range tri {
 		rw, _ := Row(idx)
 		tri[idx] = rw
 	}
@@ -26,10 +26,10 @@ func Triangle(n int) [][]int {
 
 func Row(r int) ([]int, error) {
 	if r < 0 {
-		return []int{}, BoundaryError
+		return []int{}, ErrorOutOffBoundary
 	}
 	row := make([]int, r+1)
-	for idx, _ := range row {
+	for idx := range row {
 		row[idx] = BinomialCoefficient(r, idx)
 	}
 	return row, nil
@@ -40,42 +40,35 @@ func Row(r int) ([]int, error) {
 //
 // note: the result is limited to the integer's size,
 // and an integer overflow can easily occur.
-// 
-// maybe in a future iteration I will use math/big pkg for this
 func BinomialCoefficient(n, k int) int {
-	v, ok := cache[param{n, k}]
+	val, ok := binCofCache[param{n, k}]
 	if ok {
-		return v
+		return val
 	}
 
-	if k == 0 || k == n {
-		v = 1
-		goto CacheIt
-	}
-	if k < 0 || (n >= 0 && k > n) {
-		v = 0
-		goto CacheIt
-	}
-	if n < 0 {
-		v = BinomialCoefficient(n+1, k) - BinomialCoefficient(n, k-1)
-		goto CacheIt
-	}
-	v = BinomialCoefficient(n-1, k) + BinomialCoefficient(n-1, k-1)
+	defer func() {
+		binCofCache[param{n, k}] = val
+	}()
 
-CacheIt:
-	cacheIt(param{n, k}, v, cache)
-	return v
-}
+	switch {
+	case k == 0, k == n:
+		val = 1
+	case k < 0, (n >= 0 && k > n):
+		val = 0
+	case n < 0:
+		val = BinomialCoefficient(n+1, k) - BinomialCoefficient(n, k-1)
+	default:
+		val = BinomialCoefficient(n-1, k) + BinomialCoefficient(n-1, k-1)
+	}
 
-func cacheIt(key param, val int, record map[param]int) {
-	record[key] = val
+	return val
 }
 
 // using caching technic to speedup the recursive computation of
 // BinomialCoefficient
 //
 // a map of parameter-result pair
-var cache map[param]int = map[param]int{
+var binCofCache map[param]int = map[param]int{
 	{0, 0}: 1,
 }
 
