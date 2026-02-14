@@ -26,21 +26,12 @@ type Activity
 rateActivity : Activity -> Approval
 rateActivity activity =
     case activity of
-        BoardGame ->
-            No
-        Chill ->
-            No
-        Movie g->
-            if g == Romance then
+        Movie Romance ->
                 Yes
-            else
-                No
-          -- or using case  
-          --  case g of
-          --    Romance -> Yes
-          --    _ -> No        -- default value
-        Restaurant c ->
-            case c of
-                Korean -> Yes
-                Turkish -> Maybe
-            
+        Restaurant Korean ->
+                Yes
+        Restaurant Turkish ->
+            Maybe
+        _ -> 
+            No
+
