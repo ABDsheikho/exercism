@@ -130,7 +130,7 @@ elm:
   tracks-on-tracks-on-tracks:
     iteration: 1
   transpose:
-    iteration: 0
+    iteration: 1
   treasure-chest:
     iteration: 0
   treasure-factory:
