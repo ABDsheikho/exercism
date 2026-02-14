@@ -362,3 +362,6 @@ c:
     iteration: 0
   isogram:
     iteration: 0
+zig:
+  collatz-conjecture:
+    iteration: 0
