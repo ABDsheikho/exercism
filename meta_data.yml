@@ -303,7 +303,7 @@ fsharp:
   squeaky-clean:
     iteration: 1
   strain:
-    iteration: 0
+    iteration: 1
   tisbury-treasure-hunt:
     iteration: 0
   tracks-on-tracks-on-tracks:
