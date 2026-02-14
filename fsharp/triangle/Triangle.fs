@@ -1,7 +1,17 @@
 module Triangle
 
-let equilateral triangle = failwith "You need to implement this function."
+let isTriangle (triangle: float list) =
+    match List.sortDescending triangle with
+    | head :: tail when head < List.sum tail && List.length triangle = 3 -> true
+    | _ -> false
 
-let isosceles triangle = failwith "You need to implement this function."
+let distinctSides triangle = List.distinct triangle |> List.length
 
-let scalene triangle = failwith "You need to implement this function."
+let equilateral triangle =
+    distinctSides triangle = 1 && isTriangle triangle
+
+let isosceles triangle =
+    distinctSides triangle <= 2 && isTriangle triangle
+
+let scalene triangle =
+    distinctSides triangle = 3 && isTriangle triangle
