@@ -147,3 +147,6 @@ elm:
     iteration: 2
   yacht:
     iteration: 1
+go:
+  airport-robot:
+    iteration: 0
