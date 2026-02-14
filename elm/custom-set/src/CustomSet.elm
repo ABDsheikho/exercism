@@ -2,65 +2,123 @@ module CustomSet exposing (diff, disjoint, empty, equal, fromList, insert, inter
 
 
 type Set
-    = Todo Int
+    = Set (List Int)
 
 
 empty : Set
 empty =
-    Debug.todo "Please implement empty"
+    Set []
 
 
 insert : Int -> Set -> Set
-insert element set =
-    Debug.todo "Please implement insert"
+insert element (Set set) =
+    if List.member element set then
+        Set set
+    else
+        element :: set
+            |> List.sort
+            |> Set
 
 
 toList : Set -> List Int
-toList set =
-    Debug.todo "Please implement toList"
+toList (Set set) =
+    set
 
 
 fromList : List Int -> Set
 fromList elements =
-    Debug.todo "Please implement fromList"
+    List.foldl (\x acc -> if List.member x acc then acc else x::acc) [] elements
+        |> List.reverse
+        |> Set
 
 
 isEmpty : Set -> Bool
-isEmpty set =
-    Debug.todo "Please implement isEmpty"
+isEmpty (Set set) =
+    if set == [] then
+        True
+    else
+        False
 
 
 member : Int -> Set -> Bool
-member element set =
-    Debug.todo "Please implement member"
+member element (Set set) =
+    List.member element set
 
 
 equal : Set -> Set -> Bool
-equal set1 set2 =
-    Debug.todo "Please implement equal"
+equal (Set set1) (Set set2) =
+    List.sort set1 == List.sort set2
 
 
 union : Set -> Set -> Set
-union set1 set2 =
-    Debug.todo "Please implement union"
+union (Set set1) (Set set2) =
+    let
+        compUnion : List a -> List a -> List a -> List a
+        compUnion list1 list2 acc =
+            case list1 of
+                [] ->
+                     List.reverse acc ++ list2
+                head::tail ->
+                    if List.member head list2 then
+                        compUnion
+                            tail
+                            (List.filter (\x -> x /= head) list2)
+                            (head::acc)
+                    else
+                        compUnion tail list2 (head::acc)
+    in
+    compUnion set1 set2 []
+        |> Set
 
 
 intersect : Set -> Set -> Set
-intersect set1 set2 =
-    Debug.todo "Please implement intersect"
-
+intersect (Set set1) (Set set2) =
+    let
+        compIntersect : List a -> List a -> List a -> List a
+        compIntersect list1 list2 acc =
+            case list1 of
+                [] ->
+                     List.reverse acc
+                head::tail ->
+                    if List.member head list2 then
+                        compIntersect
+                            tail
+                            (List.filter (\x -> x /= head) list2)
+                            (head::acc)
+                    else
+                        compIntersect tail list2 acc
+    in
+    compIntersect set1 set2 []
+        |> Set
 
 diff : Set -> Set -> Set
-diff set1 set2 =
-    Debug.todo "Please implement diff"
-
+diff (Set set1) (Set set2) =
+    let
+        compDiff : List a -> List a -> List a -> List a
+        compDiff list1 list2 acc =
+            case list1 of
+                [] ->
+                     List.reverse acc
+                head::tail ->
+                    if List.member head list2 then
+                        compDiff tail list2 acc
+                    else
+                        compDiff tail list2 (head::acc)
+    in
+    compDiff set1 set2 []
+        |> Set
 
 subset : Set -> Set -> Bool
-subset set1 set2 =
-    Debug.todo "Please implement subset"
+subset (Set set1) (Set set2) =
+    List.map (\x -> List.member x set2) set1
+        |> List.all (\x -> x == True)
 
 
 disjoint : Set -> Set -> Bool
 disjoint set1 set2 =
-    Debug.todo "Please implement disjoint"
-
+    case 
+        intersect set1 set2
+            |> toList
+    of
+        [] -> True
+        _ -> False
