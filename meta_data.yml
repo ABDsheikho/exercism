@@ -219,7 +219,7 @@ go:
   the-farm:
     iteration: 1
   triangle:
-    iteration: 0
+    iteration: 1
   vehicle-purchase:
     iteration: 0
   weather-forecast:

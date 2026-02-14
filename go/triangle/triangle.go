@@ -1,27 +1,44 @@
-// This is a "stub" file.  It's a little start on your solution.
-// It's not a complete solution though; you have to write some code.
-
-// Package triangle should have a package comment that summarizes what it's about.
-// https://golang.org/doc/effective_go.html#commentary
 package triangle
 
+import (
+	"slices"
+)
+
 // Notice KindFromSides() returns this type. Pick a suitable data type.
-// type Kind
+type Kind int
 
 const (
-	// Pick values for the following identifiers used by the test program.
-	NaT // not a triangle
-	Equ // equilateral
-	Iso // isosceles
-	Sca // scalene
+	NaT = iota // not a triangle
+	Equ        // equilateral
+	Iso        // isosceles
+	Sca        // scalene
 )
 
 // KindFromSides should have a comment documenting it.
 func KindFromSides(a, b, c float64) Kind {
-	// Write some code here to pass the test suite.
-	// Then remove all the stock comments.
-	// They're here to help you get started but they only clutter a finished solution.
-	// If you leave them in, reviewers may protest!
-	var k Kind
-	return k
+	switch {
+	case !isTriangle(a, b, c):
+		return NaT
+	case isEquilateral(a, b, c):
+		return Equ
+	case isIsosceles(a, b, c):
+		return Iso
+	default:
+		return Sca
+	}
+}
+
+func isTriangle(a, b, c float64) bool {
+	s := []float64{a, b, c}
+	slices.Sort(s)
+	slices.Reverse(s)
+	return s[0] < (s[1] + s[2])
+}
+
+func isEquilateral(a, b, c float64) bool {
+	return a == b && a == c
+}
+
+func isIsosceles(a, b, c float64) bool {
+	return a == b || a == c || b == c
 }
