@@ -4,13 +4,11 @@ module ArmstrongNumbers exposing (isArmstrongNumber)
 isArmstrongNumber : Int -> Bool
 isArmstrongNumber nb =
     let
-        digits =
-            nb
-            |> String.fromInt
-            |> String.toList
-        numberOfDigits = List.length digits
+        strNb = String.fromInt nb
+        numberOfDigits = String.length strNb
     in
-    digits
+    strNb
+    |> String.toList
     |> List.map String.fromChar
     |> List.filterMap String.toInt
     |> List.map (\x -> x^numberOfDigits)
