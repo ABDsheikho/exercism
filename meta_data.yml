@@ -297,7 +297,7 @@ fsharp:
   pizza-pricing:
     iteration: 1
   reverse-string:
-    iteration: 0
+    iteration: 1
   square-root:
     iteration: 0
   squeaky-clean:
