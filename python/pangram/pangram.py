@@ -1,12 +1,5 @@
-import string
-
-
-alpha = string.ascii_lowercase
+from string import ascii_lowercase
 
 
 def is_pangram(sentence):
-    lower_sentence = sentence.lower()
-    for char in alpha:
-        if char not in lower_sentence:
-            return False
-    return True
+    return all(char in sentence.lower() for char in ascii_lowercase)
