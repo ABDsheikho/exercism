@@ -1,6 +1,6 @@
 module SumOfMultiples exposing (sumOfMultiples)
 
-import Set exposing (Set)
+import Set
 
 
 sumOfMultiples : List Int -> Int -> Int
