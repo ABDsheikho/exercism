@@ -9,7 +9,7 @@ module RobotSimulator exposing
     )
 
 -- a type that correspond to a direction property
-type Turn -- maybe I've should call it orientation
+type Turn         -- maybe I've should call it orientation
     = Right
     | Left
 
@@ -70,18 +70,23 @@ calcCoordinates coordinates bearing =
     in
     case bearing of
     North ->
-        Coordinates x (y+1)
+        {coordinates | y= y+1 }
     East ->
-        Coordinates (x+1) y
+        {coordinates | x= x+1 }
     South ->
-        Coordinates x (y-1)
+        {coordinates | y= y-1 }
     West ->
-        Coordinates (x-1) y
+        {coordinates | x= x-1 }
 
 advance : Robot -> Robot
 advance robot =
     calcCoordinates robot.coordinates robot.bearing
     |> Robot robot.bearing
+
+-- additional actioin
+
+doNothing : Robot -> Robot
+doNothing robot = robot
 
 -- prepare simulate functionality
 
@@ -91,7 +96,7 @@ action char =
     'R' -> turnRight
     'L' -> turnLeft
     'A' -> advance
-    _ -> advance
+    _ -> doNothing
 
 simulate : String -> Robot -> Robot
 simulate directions robot =
