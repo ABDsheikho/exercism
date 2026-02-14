@@ -221,7 +221,7 @@ go:
   triangle:
     iteration: 1
   vehicle-purchase:
-    iteration: 0
+    iteration: 1
   weather-forecast:
     iteration: 0
   welcome-to-tech-palace:
