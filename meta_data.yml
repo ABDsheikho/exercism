@@ -351,7 +351,7 @@ csharp:
     iteration: 2
 c:
   collatz-conjecture:
-    iteration: 1
+    iteration: 2
   difference-of-squares:
     iteration: 1
   hello-world:
