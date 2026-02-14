@@ -166,3 +166,5 @@ go:
     iteration: 0
   cars-assemble:
     iteration: 0
+  census:
+    iteration: 0
