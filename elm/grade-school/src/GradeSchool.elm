@@ -22,20 +22,39 @@ type Result
 
 emptySchool : School
 emptySchool =
-    Debug.todo "Please implement emptySchool"
+    Dict.empty
 
 
 addStudent : Grade -> Student -> School -> ( Result, School )
 addStudent grade student school =
-    Debug.todo "Please implement addStudent"
+    let
+        doExists = 
+            List.member student <| allStudents school
+        mybStudents =
+            Dict.get grade school
+    in
+    case ( doExists, mybStudents ) of
+        ( True, _ ) ->
+            ( Duplicate, school )
+        ( False, Nothing ) ->
+            ( Added, Dict.insert grade [ student ] school )
+        ( False, Just _ ) ->
+            ( Added
+            , Dict.update grade
+                (Maybe.map2 (\x lst -> lst ++ [ x ]) <| Just student)
+                school
+            )
 
 
 studentsInGrade : Grade -> School -> List Student
 studentsInGrade grade school =
-    Debug.todo "Please implement studentsInGrade"
+    Dict.get grade school
+        |> Maybe.withDefault []
+        |> List.sort
 
 
 allStudents : School -> List Student
 allStudents school =
-    Debug.todo "Please implement allStudents"
-
+    Dict.values school
+        |> List.map List.sort
+        |> List.concat
