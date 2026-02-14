@@ -159,7 +159,7 @@ go:
   bird-watcher:
     iteration: 1
   blackjack:
-    iteration: 0
+    iteration: 1
   booking-up-for-beauty:
     iteration: 0
   card-tricks:
