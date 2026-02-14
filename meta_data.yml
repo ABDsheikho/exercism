@@ -302,3 +302,5 @@ fsharp:
     iteration: 0
   squeaky-clean:
     iteration: 0
+  strain:
+    iteration: 0
