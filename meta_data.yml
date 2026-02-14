@@ -94,7 +94,7 @@ elm:
   reverse-string:
     iteration: 1
   rna-transcription:
-    iteration: 0
+    iteration: 1
   robot-simulator:
     iteration: 0
   role-playing-game:
