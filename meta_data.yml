@@ -238,7 +238,7 @@ python:
   guidos-gorgeous-lasagna:
     iteration: 1
   hello-world:
-    iteration: 0
+    iteration: 1
   leap:
     iteration: 0
   pangram:
