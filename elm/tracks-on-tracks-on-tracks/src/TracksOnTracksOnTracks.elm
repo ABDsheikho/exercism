@@ -31,7 +31,7 @@ excitingList languages =
         x::xs ->
             if x == "Elm" then
                 True
-            else if length languages > 1 && length  languages <= 3 then
+            else if length xs <= 2 then
                 case xs of
                     [] ->
                         False
