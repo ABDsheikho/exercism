@@ -200,3 +200,5 @@ go:
     iteration: 0
   need-for-speed:
     iteration: 0
+  pangram:
+    iteration: 0
