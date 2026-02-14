@@ -1,7 +1,8 @@
+using System;
+using System.Linq;
+
 public static class ReverseString
 {
-    public static string Reverse(string input)
-    {
-        throw new NotImplementedException("You need to implement this method.");
-    }
+    public static string Reverse(string input) =>
+        new string(input.ToCharArray().Reverse().ToArray());
 }
