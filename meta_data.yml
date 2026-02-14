@@ -163,7 +163,7 @@ go:
   booking-up-for-beauty:
     iteration: 1
   card-tricks:
-    iteration: 0
+    iteration: 1
   cars-assemble:
     iteration: 0
   census:
