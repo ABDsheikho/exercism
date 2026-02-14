@@ -12,5 +12,5 @@ applyRules game oneStonePerPointRule captureRule libertyRule koRule =
             {game | error = err}
         (_, _, Err err) ->
             {game | error = err}
-        (_, _, _) ->
+        _ ->
             game |> captureRule |> changePlayer
