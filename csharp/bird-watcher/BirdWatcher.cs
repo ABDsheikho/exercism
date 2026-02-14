@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 class BirdCount
 {
@@ -17,32 +18,12 @@ class BirdCount
     public void IncrementTodaysCount() =>
         birdsPerDay[6]++;
 
-    public bool HasDayWithoutBirds()
-    {
-        foreach (int bird in birdsPerDay)
-        {
-            if (bird == 0) { return true; }
-        }
-        return false;
-    }
+    public bool HasDayWithoutBirds() =>
+        birdsPerDay.Any(b => b == 0);
 
-    public int CountForFirstDays(int numberOfDays)
-    {
-        int sum = 0;
-        foreach (int bird in birdsPerDay[0..numberOfDays])
-        {
-            sum += bird;
-        }
-        return sum;
-    }
+    public int CountForFirstDays(int numberOfDays) =>
+        birdsPerDay[0..numberOfDays].Sum();
 
-    public int BusyDays()
-    {
-        int count = 0;
-        foreach (int bird in birdsPerDay)
-        {
-            if (bird >= 5) { count++; }
-        }
-        return count;
-    }
+    public int BusyDays() =>
+        birdsPerDay.Where(b => b >= 5).Count();
 }
