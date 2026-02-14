@@ -34,20 +34,10 @@ recursiveSieve receiver limit numberList =
 -}
 stepRange : Int -> Int -> Int -> List Int
 stepRange start end step =
-    stepRangeBuilder start end step []
-
-
-{-
-   stepRangeBuilder is build function for `stepRange`.
--}
-stepRangeBuilder : Int -> Int -> Int -> List Int -> List Int
-stepRangeBuilder start end step initialList =
-    if start > end then
-        initialList
-    else
-        initialList
-            ++ [ start ]
-            |> stepRangeBuilder (start + step) end step
+    (end - start) // step
+        |> List.range 0
+        |> List.map ((*) step)
+        |> List.map ((+) start)
 
 
 {-
