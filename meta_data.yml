@@ -95,3 +95,5 @@ elm:
     iteration: 0
   rna-transcription:
     iteration: 0
+  robot-simulator:
+    iteration: 0
