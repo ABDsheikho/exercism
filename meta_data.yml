@@ -131,3 +131,5 @@ elm:
     iteration: 0
   transpose:
     iteration: 0
+  treasure-chest:
+    iteration: 0
