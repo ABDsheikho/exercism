@@ -87,3 +87,5 @@ elm:
     iteration: 0
   protein-translation:
     iteration: 0
+  pythagorean-triplet:
+    iteration: 0
