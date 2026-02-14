@@ -3,50 +3,42 @@ module RunLengthEncoding exposing (decode, encode)
 
 encode : String -> String
 encode string =
-    let
-        listChar = 
-            string
-            |> String.toList
-            |> List.map String.fromChar  
-    in
-    encodeLogic listChar [] 1 ""
-    |> String.concat
+    string
+        |> String.toList
+        |> List.map String.fromChar
+        |> encodeLogic [] 1 ""
+        |> String.concat
 
 
 decode : String -> String
 decode string =
+    string
+        |> String.toList
+        |> List.map String.fromChar
+        |> decodeLogic [] 0
+        |> String.concat
+
+
+encodeLogic : List String -> Int -> String -> List String -> List String
+encodeLogic acc count currentChar lst =
     let
-        listChar = 
-            string
-            |> String.toList
-            |> List.map String.fromChar
+        charIsSame = (==) currentChar <| Maybe.withDefault "" <| List.head lst
     in
-    decodeLogic listChar [] 0
-    |> String.concat
+    case (count, charIsSame, lst) of
+        (1, _, []) ->
+                acc ++ [ currentChar ]
+        (_, _, []) ->
+                acc ++ [ String.fromInt count, currentChar ]
+        (_, True, x::xs) ->
+                encodeLogic acc (count + 1) currentChar xs
+        (1, False, x::xs) ->
+                encodeLogic (acc ++ [ currentChar ]) 1 x xs
+        (_, False, x::xs) ->
+                encodeLogic (acc ++ [ String.fromInt count,  currentChar ]) 1 x xs
 
 
-encodeLogic : List String -> List String -> Int -> String -> List String
-encodeLogic lst acc count currentChar =
-    case lst of
-        [] ->
-            case count of
-                1 ->
-                    List.append acc [ currentChar ]
-                _ ->
-                    List.append acc [ String.fromInt count, currentChar ]
-        x::xs ->
-            if x == currentChar then
-                encodeLogic xs acc (count + 1) currentChar
-            else
-                case count of
-                    1 ->
-                        encodeLogic xs (List.append acc [ currentChar ]) 1 x
-                    _ ->
-                        encodeLogic xs (List.append acc [ String.fromInt count, currentChar ]) 1 x
-
-
-decodeLogic : List String -> List String -> Int -> List String
-decodeLogic lst acc count =
+decodeLogic : List String -> Int -> List String -> List String
+decodeLogic acc count lst =
     case lst of
         [] ->
             acc
@@ -55,14 +47,11 @@ decodeLogic lst acc count =
                 Nothing ->
                     -- meaning it's a letter
                     let
-                        nwCount = if count == 0 then 1 else count
-                        nwacc =
-                            List.repeat nwCount x
-                            |> List.append acc
-                            --|> List.concat
+                        realCount = if count == 0 then 1 else count
+                        repeatedChar = List.repeat realCount x
                     in
-                    decodeLogic xs nwacc 0
+                    decodeLogic (acc ++ repeatedChar) 0 xs
                 Just number ->
-                    decodeLogic xs acc (count*10 + number)
+                    decodeLogic acc (count*10 + number) xs
                 
 
