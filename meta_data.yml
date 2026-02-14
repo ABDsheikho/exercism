@@ -286,3 +286,5 @@ fsharp:
     iteration: 0
   leap:
     iteration: 0
+  log-levels:
+    iteration: 0
