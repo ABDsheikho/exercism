@@ -2,21 +2,29 @@ module SecureTreasureChest exposing (..)
 
 
 type Password
-    = TODO
+    = Password String
 
 
 type SecureTreasureChest treasure
     = SecureTreasureChest String treasure
 
 
+createPassword : String -> Maybe Password
 createPassword passwordCandidate =
-    Debug.todo "Please implement createPassword"
+    if String.length passwordCandidate < 8 then
+        Nothing
+    else
+        Just <| Password passwordCandidate
 
 
-createTreasure treasure password =
-    Debug.todo "Please implement createTreasure"
+createTreasure : treasure -> Password -> SecureTreasureChest treasure
+createTreasure treasure (Password password) =
+    SecureTreasureChest password treasure
 
 
-getTreasure passwordAttempt secureTreasureChest =
-    Debug.todo "Please implement getTreasure"
-
+getTreasure : String -> SecureTreasureChest treasure -> Maybe treasure
+getTreasure passwordAttempt (SecureTreasureChest password treasure) =
+    if passwordAttempt == password then
+        Just treasure
+    else
+        Nothing

@@ -106,7 +106,7 @@ elm:
   scrabble-score:
     iteration: 1
   secure-treasure-chest:
-    iteration: 0
+    iteration: 1
   series:
     iteration: 0
   sieve:
