@@ -216,3 +216,5 @@ go:
     iteration: 0
   sum-of-multiples:
     iteration: 0
+  the-farm:
+    iteration: 0
