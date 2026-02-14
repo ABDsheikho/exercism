@@ -231,3 +231,5 @@ python:
     iteration: 0
   bob:
     iteration: 0
+  collatz-conjecture:
+    iteration: 0
