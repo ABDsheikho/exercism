@@ -291,7 +291,7 @@ fsharp:
   lucians-luscious-lasagna:
     iteration: 1
   nth-prime:
-    iteration: 0
+    iteration: 1
   perfect-numbers:
     iteration: 0
   pizza-pricing:
