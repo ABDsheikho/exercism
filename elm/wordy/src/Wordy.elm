@@ -90,19 +90,17 @@ calculate initialNumber operations =
         [] ->
             initialNumber
 
-        head :: tail ->
-            case head of
-                Addition number ->
-                    calculate (initialNumber + number) tail
+        Addition number :: tail ->
+            calculate (initialNumber + number) tail
 
-                Subtraction number ->
-                    calculate (initialNumber - number) tail
+        Subtraction number :: tail ->
+            calculate (initialNumber - number) tail
 
-                Multiplication number ->
-                    calculate (initialNumber * number) tail
+        Multiplication number :: tail ->
+            calculate (initialNumber * number) tail
 
-                Division number ->
-                    calculate (initialNumber // number) tail
+        Division number :: tail ->
+            calculate (initialNumber // number) tail
 
 
 answer : String -> Maybe Int
