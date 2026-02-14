@@ -199,7 +199,7 @@ go:
   meteorology:
     iteration: 1
   need-for-speed:
-    iteration: 1
+    iteration: 2
   pangram:
     iteration: 1
   parsing-log-files:

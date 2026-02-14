@@ -31,13 +31,15 @@ func NewTrack(distance int) Track {
 // Drive drives the car one time. If there is not enough battery to drive one more time,
 // the car will not move.
 func Drive(car Car) Car {
-	newDistance := car.distance + car.speed
-    newBattery := car.battery - car.batteryDrain
-    
-    if newBattery < 0 {
-    	return car
+    if car.battery < car.batteryDrain {
+        return car
     }
-    return Car{newBattery, car.batteryDrain, car.speed, newDistance}
+	return Car {
+        batteryDrain: car.batteryDrain,
+        battery: car.battery - car.batteryDrain,
+        speed: car.speed,
+        distance: car.distance + car.speed,
+    }
 }
 
 // CanFinish checks if a car is able to finish a certain track.
