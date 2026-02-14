@@ -14,7 +14,7 @@ elm:
   atbash-cipher:
     iteration: 1
   bandwagoner:
-    iteration: 0
+    iteration: 1
   bettys-bike-shop:
     iteration: 0
   binary-search:
