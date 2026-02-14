@@ -4,20 +4,20 @@ module Bob exposing (hey)
 hey : String -> String
 hey remark =
     let
-        ewqm = endWithQuestionMark remark
-        ac = allCaps remark
+        qMark = endWithQuestionMark remark
+        alCap = allCaps remark
+        isSil = isSilence remark
     in
-    case (ewqm, ac) of
-    (True, True) ->
-        "Calm down, I know what I'm doing!"
-    (True, False) ->
-        "Sure."
-    (False, True) ->
-        "Whoa, chill out!"
-    (False, False) ->
-        if isSilence remark then
+    case (qMark, alCap, isSil) of
+        (True, True, _) ->
+            "Calm down, I know what I'm doing!"
+        (True, False, _) ->
+            "Sure."
+        (False, True, _) ->
+            "Whoa, chill out!"
+        (False, False, True) ->
             "Fine. Be that way!"
-        else
+        (False, False, False) ->
             "Whatever."
 
 
