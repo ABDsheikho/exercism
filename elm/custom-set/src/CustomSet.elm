@@ -34,10 +34,7 @@ fromList elements =
 
 isEmpty : Set -> Bool
 isEmpty (Set set) =
-    if set == [] then
-        True
-    else
-        False
+    set == []
 
 
 member : Int -> Set -> Bool
@@ -91,6 +88,7 @@ intersect (Set set1) (Set set2) =
     compIntersect set1 set2 []
         |> Set
 
+
 diff : Set -> Set -> Set
 diff (Set set1) (Set set2) =
     let
@@ -108,10 +106,11 @@ diff (Set set1) (Set set2) =
     compDiff set1 set2 []
         |> Set
 
+
 subset : Set -> Set -> Bool
 subset (Set set1) (Set set2) =
     List.map (\x -> List.member x set2) set1
-        |> List.all (\x -> x == True)
+        |> List.all identity
 
 
 disjoint : Set -> Set -> Bool
