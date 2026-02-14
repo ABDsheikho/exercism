@@ -342,7 +342,7 @@ csharp:
   reverse-string:
     iteration: 1
   square-root:
-    iteration: 0
+    iteration: 1
   sum-of-multiples:
     iteration: 0
   tim-from-marketing:
