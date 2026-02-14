@@ -224,3 +224,5 @@ go:
     iteration: 0
   weather-forecast:
     iteration: 0
+  welcome-to-tech-palace:
+    iteration: 0
