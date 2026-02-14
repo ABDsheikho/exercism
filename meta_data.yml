@@ -84,7 +84,7 @@ elm:
   paulas-palindromes:
     iteration: 1
   phone-number:
-    iteration: 0
+    iteration: 1
   protein-translation:
     iteration: 0
   pythagorean-triplet:
