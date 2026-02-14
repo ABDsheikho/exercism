@@ -23,7 +23,7 @@ recursiveSieve receiver limit numberList =
             else
                 reast
                     |> (purgeList <|
-                            stepRange (first + first) limit first
+                            stepRange (first ^ 2) limit first
                        )
                     |> recursiveSieve (receiver ++ [ first ]) limit
 
