@@ -248,7 +248,7 @@ python:
   scrabble-score:
     iteration: 1
   space-age:
-    iteration: 0
+    iteration: 1
   square-root:
     iteration: 0
   sublist:
