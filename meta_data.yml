@@ -103,3 +103,5 @@ elm:
     iteration: 0
   run-length-encoding:
     iteration: 0
+  scrabble-score:
+    iteration: 0
