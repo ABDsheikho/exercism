@@ -68,5 +68,5 @@ totalCards collections =
 
 splitShinyCards : Set Card -> ( List Card, List Card )
 splitShinyCards collection =
-    Set.toList collection
-        |> List.partition (String.startsWith "Shiny")
+    Set.partition (String.startsWith "Shiny") collection
+        |> Tuple.mapBoth Set.toList Set.toList
