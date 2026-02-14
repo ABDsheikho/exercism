@@ -138,7 +138,7 @@ elm:
   triangle:
     iteration: 1
   two-fer:
-    iteration: 0
+    iteration: 1
   valentines-day:
     iteration: 0
   word-count:
