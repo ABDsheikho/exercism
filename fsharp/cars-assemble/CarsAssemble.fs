@@ -18,4 +18,5 @@ let productionRatePerHour (speed: int): float =
     successRate(speed) * float(speed * carsPerOneHour)
 
 let workingItemsPerMinute (speed: int): int =
-    int(int(productionRatePerHour(speed)) / 60)
+    productionRatePerHour(speed) / 60.0
+        |> int
