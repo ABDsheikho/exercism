@@ -37,11 +37,3 @@ evenCardCount deck =
         evens = Array.filter (\number -> if modBy 2 number == 0 then True else False) deck
     in
     Array.length evens
-
-
---isEven : Int -> Bool
---isEven number =
---  if modBy 2 number == 0 then
---      True
---  else
---        False
