@@ -217,7 +217,7 @@ go:
   sum-of-multiples:
     iteration: 1
   the-farm:
-    iteration: 0
+    iteration: 1
   triangle:
     iteration: 0
   vehicle-purchase:
