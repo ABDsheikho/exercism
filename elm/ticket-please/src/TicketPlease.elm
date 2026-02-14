@@ -35,8 +35,8 @@ assignedToDevTeam (Ticket {assignedTo}) =
 -- type alias is different than type *without alias*
 -- just like Ticket example
 assignTicketTo : User -> Ticket -> Ticket
-assignTicketTo user (Ticket ticket) =
-    case ticket.status of
+assignTicketTo user (Ticket ({status} as ticket)) =
+    case status of
     New ->
         Ticket { ticket | assignedTo = Just user, status = InProgress}
     Archived ->
