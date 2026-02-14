@@ -20,7 +20,7 @@ ageOn planet seconds =
         Venus ->
             (toYear seconds) / 0.61519726 
         Earth ->
-            (toYear seconds) / 1
+            (toYear seconds)
         Mars ->
             (toYear seconds) / 1.8808158 
         Jupiter ->
