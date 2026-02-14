@@ -195,7 +195,7 @@ go:
   logs-logs-logs:
     iteration: 1
   matrix:
-    iteration: 0
+    iteration: 1
   meteorology:
     iteration: 0
   need-for-speed:
