@@ -211,7 +211,7 @@ go:
   reverse-string:
     iteration: 1
   sieve:
-    iteration: 0
+    iteration: 1
   sorting-room:
     iteration: 0
   sum-of-multiples:
