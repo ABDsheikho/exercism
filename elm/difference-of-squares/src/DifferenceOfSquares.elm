@@ -3,18 +3,12 @@ module DifferenceOfSquares exposing (difference, squareOfSum, sumOfSquares)
 
 squareOfSum : Int -> Int
 squareOfSum n =
-    (List.range 1 n
-        |> List.sum
-        |> (^)
-    ) <|
-        2
+    (n * (n + 1) // 2) ^ 2
 
 
 sumOfSquares : Int -> Int
 sumOfSquares n =
-    List.range 1 n
-        |> List.map (\x -> x ^ 2)
-        |> List.sum
+    n * (n + 1) * (2 * n + 1) // 6
 
 
 difference : Int -> Int
