@@ -25,3 +25,5 @@ elm:
     iteration: 0
   circular-buffer:
     iteration: 0
+  collatz-conjecture:
+    iteration: 0
