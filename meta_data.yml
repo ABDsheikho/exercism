@@ -256,3 +256,5 @@ python:
 fsharp:
   accumulate:
     iteration: 0
+  allergies:
+    iteration: 0
