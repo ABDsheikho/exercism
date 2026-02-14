@@ -8,7 +8,7 @@ elm:
   anagram:
     iteration: 1
   annalyns-infiltration:
-    iteration: 1
+    iteration: 2
   armstrong-numbers:
     iteration: 1
   atbash-cipher:

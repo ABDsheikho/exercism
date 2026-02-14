@@ -8,11 +8,7 @@ canFastAttack knightIsAwake =
 
 canSpy : Bool -> Bool -> Bool -> Bool
 canSpy knightIsAwake archerIsAwake prisonerIsAwake =
-    if knightIsAwake || archerIsAwake || prisonerIsAwake then
-        True
-    else
-        False
-
+    knightIsAwake || archerIsAwake || prisonerIsAwake
 
 canSignalPrisoner : Bool -> Bool -> Bool
 canSignalPrisoner archerIsAwake prisonerIsAwake =
@@ -24,10 +20,7 @@ canFreePrisoner knightIsAwake archerIsAwake prisonerIsAwake petDogIsPresent =
     if petDogIsPresent then
         not archerIsAwake
     else
-        if prisonerIsAwake && not archerIsAwake && not knightIsAwake then
-            True
-        else
-            False
+        prisonerIsAwake && not archerIsAwake && not knightIsAwake
 
 
 stealthAttackDamage : Bool -> Int
