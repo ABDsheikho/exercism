@@ -13,17 +13,17 @@ class BirdCount
         birdsOfLastWeek;
 
     public int Today() =>
-        birdsPerDay[6];
+        birdsPerDay.Last();
 
     public void IncrementTodaysCount() =>
-        birdsPerDay[6]++;
+        birdsPerDay[^1]++;
 
     public bool HasDayWithoutBirds() =>
-        birdsPerDay.Any(b => b == 0);
+        birdsPerDay.Contains(0);
 
     public int CountForFirstDays(int numberOfDays) =>
-        birdsPerDay[0..numberOfDays].Sum();
+        birdsPerDay.Take(numberOfDays).Sum();
 
     public int BusyDays() =>
-        birdsPerDay.Where(b => b >= 5).Count();
+        birdsPerDay.Count(b => b >= 5);
 }
