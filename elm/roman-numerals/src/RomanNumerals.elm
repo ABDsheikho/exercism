@@ -24,6 +24,5 @@ breakDown number list initalList =
         [] ->
             initalList
         head :: reast ->
-            List.singleton (number // head)
-                |> (++) initalList
+            initalList ++ [number // head]
                 |> breakDown (remainderBy head number) reast
