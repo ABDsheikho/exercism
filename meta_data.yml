@@ -167,7 +167,7 @@ go:
   cars-assemble:
     iteration: 2
   census:
-    iteration: 1
+    iteration: 2
   chessboard:
     iteration: 1
   collatz-conjecture:

@@ -27,13 +27,14 @@ func (r *Resident) HasRequiredInfo() bool {
 
 // Delete deletes a resident's information.
 func (r *Resident) Delete() {
-	r.Name, r.Age, r.Address = "", 0, nil
+	*r = Resident{}
 }
 
 // Count counts all residents that have provided the required information.
 func Count(residents []*Resident) int {
 	validResidents := slices.DeleteFunc(
 		residents,
+        // remove unvaild residents
 		func(val *Resident) bool { return !val.HasRequiredInfo() },
 	)
 	return len(validResidents)
