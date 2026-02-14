@@ -155,7 +155,7 @@ go:
   annalyns-infiltration:
     iteration: 1
   binary-search:
-    iteration: 0
+    iteration: 1
   bird-watcher:
     iteration: 0
   blackjack:
