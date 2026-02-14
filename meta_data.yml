@@ -158,3 +158,5 @@ go:
     iteration: 0
   bird-watcher:
     iteration: 0
+  blackjack:
+    iteration: 0
