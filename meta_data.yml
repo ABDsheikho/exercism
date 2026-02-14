@@ -46,7 +46,7 @@ elm:
   grade-school:
     iteration: 1
   grains:
-    iteration: 0
+    iteration: 1
   hamming:
     iteration: 0
   hello-world:
