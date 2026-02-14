@@ -144,6 +144,6 @@ elm:
   word-count:
     iteration: 1
   wordy:
-    iteration: 0
+    iteration: 1
   yacht:
     iteration: 0
