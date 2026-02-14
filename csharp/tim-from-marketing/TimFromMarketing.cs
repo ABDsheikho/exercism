@@ -2,7 +2,8 @@ static class Badge
 {
     public static string Print(int? id, string name, string? department)
     {
-        throw new NotImplementedException("Please implement the (static) Badge.Print() method");
+        var strId = id == null ? "" : $"[{id}] - ";
+        var dep = department ?? "owner";
+        return $"{strId}{name} - {dep.ToUpper()}";
     }
 }
-
