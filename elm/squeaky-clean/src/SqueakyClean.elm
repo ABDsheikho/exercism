@@ -29,7 +29,7 @@ clean3 str =
         [one] ->
             one
         x::xs ->
-            x ++ (String.join "" (List.map toTitle xs))
+            x ++ String.concat (List.map toTitle xs)
 
 toTitle : String -> String
 toTitle str =
@@ -47,9 +47,7 @@ clean4 str =
 
 clean : String -> String
 clean str =
-    let
-        newStr = clean4 str
-    in
+    -- newStr = clean4 str
     String.filter (\c -> not (isGreek c)) (clean4 str)
 
 isGreek : Char -> Bool
@@ -59,7 +57,4 @@ isGreek char =
         lower = Char.toCode 'α'
         upper = Char.toCode 'ω'
     in
-    if lower <= code && code <= upper then
-        True
-    else
-        False
+    lower <= code && code <= upper
