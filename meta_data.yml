@@ -116,7 +116,7 @@ elm:
   squeaky-clean:
     iteration: 2
   strain:
-    iteration: 1
+    iteration: 2
   sublist:
     iteration: 1
   sum-of-multiples:
