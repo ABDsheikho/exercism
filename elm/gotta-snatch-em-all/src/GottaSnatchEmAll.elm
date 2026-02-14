@@ -9,40 +9,64 @@ type alias Card =
 
 newCollection : Card -> Set Card
 newCollection card =
-    Debug.todo "Please implement newCollection"
+    Set.singleton card
 
 
 addCard : Card -> Set Card -> ( Bool, Set Card )
 addCard card collection =
-    Debug.todo "Please implement addCard"
+    if Set.member card collection then
+        ( True, collection )
+    else
+        ( False, Set.insert card collection )
 
 
 tradeCard : Card -> Card -> Set Card -> ( Bool, Set Card )
 tradeCard yourCard theirCard collection =
-    Debug.todo "Please implement tradeCard"
+    let
+        iHave =
+            Set.member yourCard collection
+        alsoHave =
+            Set.member theirCard collection
+        applyTrade =
+            Set.remove yourCard >> Set.insert theirCard
+    in
+    applyTrade collection
+        |> Tuple.pair ((&&) iHave <| not alsoHave)
 
 
 removeDuplicates : List Card -> List Card
 removeDuplicates cards =
-    Debug.todo "Please implement removeDuplicates"
+    Set.fromList cards
+        |> Set.toList
 
 
 extraCards : Set Card -> Set Card -> Int
 extraCards yourCollection theirCollection =
-    Debug.todo "Please implement extraCards"
+    Set.diff yourCollection theirCollection
+        |> Set.size
 
 
 boringCards : List (Set Card) -> List Card
 boringCards collections =
-    Debug.todo "Please implement boringCards"
+    case collections of
+        [] ->
+            []
+        first :: reast ->
+            List.foldl Set.intersect first reast
+                |> Set.toList
 
 
 totalCards : List (Set Card) -> Int
 totalCards collections =
-    Debug.todo "Please implement totalCards"
+    let
+        init : Set Card
+        init = Set.empty
+    in
+    List.foldl Set.union init collections
+        |> Set.size
 
 
 splitShinyCards : Set Card -> ( List Card, List Card )
 splitShinyCards collection =
-    Debug.todo "Please implement splitShinyCards"
-
+    Set.toList collection
+        |> List.partition (String.startsWith "Shiny")
