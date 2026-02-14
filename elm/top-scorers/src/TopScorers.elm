@@ -15,17 +15,7 @@ updateGoalCountForPlayer playerName playerGoalCounts =
 
 aggregateScorers : List PlayerName -> Dict PlayerName Int
 aggregateScorers playerNames =
-    aggregateToDict playerNames Dict.empty
-
-        
-aggregateToDict : List PlayerName -> Dict PlayerName Int -> Dict PlayerName Int
-aggregateToDict playerNames playerGoalCounts =
-    case playerNames of
-        [] ->
-            playerGoalCounts
-        head::reast ->
-            updateGoalCountForPlayer head playerGoalCounts
-            |> aggregateToDict reast 
+    List.foldl updateGoalCountForPlayer Dict.empty playerNames
 
 
 removeInsignificantPlayers : Int -> Dict PlayerName Int -> Dict PlayerName Int
@@ -35,7 +25,7 @@ removeInsignificantPlayers goalThreshold playerGoalCounts =
 
 resetPlayerGoalCount : PlayerName -> Dict PlayerName Int -> Dict PlayerName Int
 resetPlayerGoalCount playerName playerGoalCounts =
-    Dict.update playerName (\_ -> Just 0) playerGoalCounts
+    Dict.insert playerName 0 playerGoalCounts
 
 
 representNameAndGoals : String -> String -> Int -> String
@@ -45,11 +35,8 @@ representNameAndGoals separator name goals =
 
 formatPlayer : PlayerName -> Dict PlayerName Int -> String
 formatPlayer playerName playerGoalCounts =
-    case Dict.get playerName playerGoalCounts of
-        Nothing ->
-            playerName ++ ": 0"
-        Just goals ->
-            representNameAndGoals ": " playerName goals
+    Maybe.withDefault 0 (Dict.get playerName playerGoalCounts)
+    |> representNameAndGoals ": " playerName
 
 
 formatPlayers : Dict PlayerName Int -> String
