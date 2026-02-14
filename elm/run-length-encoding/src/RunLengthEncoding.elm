@@ -29,7 +29,7 @@ encodeLogic acc count currentChar lst =
                 acc ++ [ currentChar ]
         (_, _, []) ->
                 acc ++ [ String.fromInt count, currentChar ]
-        (_, True, x::xs) ->
+        (_, True, _::xs) ->
                 encodeLogic acc (count + 1) currentChar xs
         (1, False, x::xs) ->
                 encodeLogic (acc ++ [ currentChar ]) 1 x xs
