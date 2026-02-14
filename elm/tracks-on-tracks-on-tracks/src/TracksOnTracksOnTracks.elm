@@ -1,32 +1,41 @@
 module TracksOnTracksOnTracks exposing (..)
 
+import List exposing (length, reverse, head)
 
 newList : List String
-newList =
-    Debug.todo "implement this function"
+newList = []
 
 
 existingList : List String
-existingList =
-    Debug.todo "implement this function"
+existingList = [ "Elm", "Clojure", "Haskell" ]
 
 
 addLanguage : String -> List String -> List String
 addLanguage language languages =
-    Debug.todo "implement this function"
+    language :: languages
 
 
 countLanguages : List String -> Int
 countLanguages languages =
-    Debug.todo "implement this function"
-
+    length languages
 
 reverseList : List String -> List String
 reverseList languages =
-    Debug.todo "implement this function"
-
+    reverse languages
 
 excitingList : List String -> Bool
 excitingList languages =
-    Debug.todo "implement this function"
-
+    case languages of
+        [] ->
+            False
+        x::xs ->
+            if x == "Elm" then
+                True
+            else if length languages > 1 && length  languages <= 3 then
+                case xs of
+                    [] ->
+                        False
+                    xx::xxss ->
+                        xx == "Elm"
+            else
+                False
