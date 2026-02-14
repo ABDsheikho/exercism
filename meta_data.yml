@@ -215,7 +215,7 @@ go:
   sorting-room:
     iteration: 1
   sum-of-multiples:
-    iteration: 1
+    iteration: 2
   the-farm:
     iteration: 1
   triangle:
