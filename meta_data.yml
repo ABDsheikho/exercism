@@ -54,7 +54,7 @@ elm:
   isogram:
     iteration: 1
   largest-series-product:
-    iteration: 0
+    iteration: 1
   leap:
     iteration: 0
   list-ops:
