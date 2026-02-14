@@ -3,15 +3,18 @@ module AtbashCipher exposing (decode, encode)
 import Dict exposing (Dict)
 
 
+azList : List Char
 azList =
     List.range (Char.toCode 'a') (Char.toCode 'z')
         |> List.map Char.fromCode
 
 
+zaList : List Char
 zaList =
     List.reverse azList
 
 
+cipherKey : Dict Char Char
 cipherKey =
     List.map2 Tuple.pair azList zaList
         |> Dict.fromList

@@ -12,7 +12,7 @@ elm:
   armstrong-numbers:
     iteration: 2
   atbash-cipher:
-    iteration: 1
+    iteration: 2
   bandwagoner:
     iteration: 1
   bettys-bike-shop:
