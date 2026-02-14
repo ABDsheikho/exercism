@@ -156,3 +156,5 @@ go:
     iteration: 0
   binary-search:
     iteration: 0
+  bird-watcher:
+    iteration: 0
