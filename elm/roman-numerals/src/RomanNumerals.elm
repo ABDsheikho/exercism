@@ -41,17 +41,17 @@ breakDown number list =
     let
         remainderNumber = 
             List.head 
-                >> Maybe.andThen (\(_, x) -> Just x) 
+                >> Maybe.map Tuple.second
                 >> Maybe.withDefault number
         init : List (Int, Int)
         init = []
     in
     List.foldl
         (\headVal acc ->
-            [ ( (remainderNumber acc) // headVal
-              , remainderBy headVal (remainderNumber acc) 
-              )
-            ] ++ acc
+            ( (remainderNumber acc) // headVal
+            , remainderBy headVal (remainderNumber acc) 
+            )
+            :: acc
         )
         init
         list
