@@ -242,7 +242,7 @@ python:
   leap:
     iteration: 1
   pangram:
-    iteration: 2
+    iteration: 3
   reverse-string:
     iteration: 1
   scrabble-score:
