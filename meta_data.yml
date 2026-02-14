@@ -276,3 +276,5 @@ fsharp:
     iteration: 0
   difference-of-squares:
     iteration: 0
+  guessing-game:
+    iteration: 0
