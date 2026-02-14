@@ -177,7 +177,7 @@ go:
   election-day:
     iteration: 1
   expenses:
-    iteration: 0
+    iteration: 1
   grains:
     iteration: 0
   gross-store:
