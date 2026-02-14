@@ -74,7 +74,7 @@ elm:
   monster-attack:
     iteration: 2
   nucleotide-count:
-    iteration: 1
+    iteration: 2
   pangram:
     iteration: 1
   paolas-prestigious-pizza:
