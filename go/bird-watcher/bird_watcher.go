@@ -3,10 +3,11 @@ package birdwatcher
 // TotalBirdCount return the total bird count by summing
 // the individual day's counts.
 func TotalBirdCount(birdsPerDay []int) int {
-	if len(birdsPerDay) == 0 {
-		return 0
+	counter := 0
+	for i := 0; i < len(birdsPerDay); i++ {
+		counter += birdsPerDay[i]
 	}
-	return birdsPerDay[0] + TotalBirdCount(birdsPerDay[1:])
+	return counter
 }
 
 const daysPerWeek int = 7
