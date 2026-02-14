@@ -271,7 +271,7 @@ fsharp:
   cars-assemble:
     iteration: 2
   clock:
-    iteration: 1
+    iteration: 2
   collatz-conjecture:
     iteration: 1
   difference-of-squares:
