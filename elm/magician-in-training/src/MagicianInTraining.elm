@@ -20,20 +20,15 @@ addCard newCard deck =
 
 removeCard : Int -> Array Int -> Array Int
 removeCard index deck =
-    if index < 0 || index > Array.length deck then
-        deck
-    else
-        let
-            len = Array.length deck
-            left = Array.slice 0 index deck
-            right = Array.slice (index+1) len deck
-        in
-        Array.append left right
+    deck
+    |> Array.toIndexedList
+    |> List.filter ( (\v (idx, _) -> idx /= v) index )
+    |> List.map (\(_, v) -> v)
+    |> Array.fromList
 
 
 evenCardCount : Array Int -> Int
 evenCardCount deck =
-    let
-        evens = Array.filter (\number -> modBy 2 number == 0) deck
-    in
-    Array.length evens
+    deck
+    |> Array.filter (\number -> modBy 2 number == 0)
+    |> Array.length
