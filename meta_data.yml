@@ -71,3 +71,5 @@ elm:
     iteration: 0
   minesweeper:
     iteration: 0
+  monster-attack:
+    iteration: 0
