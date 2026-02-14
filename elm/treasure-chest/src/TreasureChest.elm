@@ -1,14 +1,17 @@
 module TreasureChest exposing (..)
 
 
-type TreasureChest
-    = TODO
+type TreasureChest a
+    = TreasureChest String a
+
+getTreasure : String -> TreasureChest a -> Maybe a
+getTreasure passwordAttempt (TreasureChest password treasure) =
+    if passwordAttempt == password then
+        Just treasure
+    else
+        Nothing
 
 
-getTreasure passwordAttempt =
-    Debug.todo "Please implement getTreasure"
-
-
-multiplyTreasure multiplier treasureChest =
-    Debug.todo "Please implement multiplyTreasure"
-
+multiplyTreasure : (a -> List a) -> TreasureChest a -> TreasureChest (List a)
+multiplyTreasure multiplier (TreasureChest password treasure) =
+    TreasureChest password (multiplier treasure)

@@ -132,7 +132,7 @@ elm:
   transpose:
     iteration: 1
   treasure-chest:
-    iteration: 0
+    iteration: 1
   treasure-factory:
     iteration: 0
   triangle:
