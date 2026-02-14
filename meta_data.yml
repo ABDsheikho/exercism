@@ -318,7 +318,7 @@ csharp:
   bird-watcher:
     iteration: 2
   bob:
-    iteration: 1
+    iteration: 2
   cars-assemble:
     iteration: 1
   difference-of-squares:

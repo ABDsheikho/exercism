@@ -23,7 +23,7 @@ public static class Bob
     }
 
     private static bool LettersAreUpper(string text) =>
-        text.Where(c => Char.IsAsciiLetter(c))
+        text.Where(c => Char.IsLetter(c))
             .DefaultIfEmpty('c') // to counter that .All return true for empty collection.
-            .All(c => Char.IsAsciiLetterUpper(c));
+            .All(c => Char.IsUpper(c));
 }
