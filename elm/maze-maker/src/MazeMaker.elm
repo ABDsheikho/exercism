@@ -17,27 +17,24 @@ type Treasure
 
 deadend : Generator Maze
 deadend =
-    Random.lazy (\_ -> Random.constant DeadEnd)
+    Random.constant DeadEnd
 
 
 treasure : Generator Treasure
 treasure =
-    Random.lazy (\_ -> Random.uniform Friendship [ Diamond, Gold ])
+    Random.uniform Friendship [ Diamond, Gold ]
 
 
 room : Generator Maze
 room =
-    Random.lazy (\_ -> treasure |> Random.map (\x -> Room x))
+    treasure |> Random.map (\x -> Room x)
 
 
 branch : Generator Maze -> Generator Maze
 branch mazeGenerator =
-    Random.lazy
-        (\_ ->
-            Random.int 2 4
-                |> Random.andThen (\val -> Random.list val mazeGenerator)
-                |> Random.map (\lst -> Branch lst)
-        )
+    Random.int 2 4
+        |> Random.andThen (\val -> Random.list val mazeGenerator)
+        |> Random.map (\lst -> Branch lst)
 
 
 maze : Generator Maze
