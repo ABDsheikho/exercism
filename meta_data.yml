@@ -292,3 +292,5 @@ fsharp:
     iteration: 0
   nth-prime:
     iteration: 0
+  perfect-numbers:
+    iteration: 0
