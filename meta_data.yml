@@ -6,7 +6,7 @@ elm:
   all-your-base:
     iteration: 1
   anagram:
-    iteration: 0
+    iteration: 1
   annalyns-infiltration:
     iteration: 0
   armstrong-numbers:
