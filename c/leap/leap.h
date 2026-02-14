@@ -6,4 +6,3 @@
 bool leap_year(int year);
 
 #endif
-
