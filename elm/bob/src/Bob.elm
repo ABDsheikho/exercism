@@ -3,16 +3,22 @@ module Bob exposing (hey)
 
 hey : String -> String
 hey remark =
-    if endWithQuestionMark remark && allCaps remark then
+    let
+        ewqm = endWithQuestionMark remark
+        ac = allCaps remark
+    in
+    case (ewqm, ac) of
+    (True, True) ->
         "Calm down, I know what I'm doing!"
-    else if endWithQuestionMark remark then
+    (True, False) ->
         "Sure."
-    else if allCaps remark then
+    (False, True) ->
         "Whoa, chill out!"
-    else if isSilence remark then
-        "Fine. Be that way!"
-    else
-        "Whatever."
+    (False, False) ->
+        if isSilence remark then
+            "Fine. Be that way!"
+        else
+            "Whatever."
 
 
 endWithQuestionMark : String -> Bool
