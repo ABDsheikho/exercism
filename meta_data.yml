@@ -97,3 +97,5 @@ elm:
     iteration: 0
   robot-simulator:
     iteration: 0
+  role-playing-game:
+    iteration: 0
