@@ -110,7 +110,7 @@ elm:
   series:
     iteration: 2
   sieve:
-    iteration: 1
+    iteration: 2
   space-age:
     iteration: 1
   squeaky-clean:
