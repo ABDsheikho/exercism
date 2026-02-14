@@ -23,7 +23,7 @@ rebase inBase digits outBase =
                 || biggerThanBase
     in
     case ( digits, invalid ) of
-        ( x :: xs, False ) ->
+        ( _ :: _, False ) ->
             digits
                 |> toBaseTen inBase
                 |> toBaseAny outBase
