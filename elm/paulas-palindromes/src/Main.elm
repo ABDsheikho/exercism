@@ -1,9 +1,9 @@
 module Main exposing (..)
 
-import Browser
+import Browser exposing (sandbox)
 import Html exposing (Html, div, input, text)
-import Html.Attributes exposing (value)
-import Html.Events exposing (onInput)
+import Html.Attributes
+import Html.Events
 
 
 
@@ -22,8 +22,7 @@ import Html.Events exposing (onInput)
 
 
 main =
-    Browser.sandbox { init = init, update = update, view = view }
-
+    sandbox { init = init, update = update, view = view }
 
 
 
@@ -34,6 +33,7 @@ type alias Model =
     { content : String }
 
 
+init : Model
 init =
     { content = "" }
 
@@ -46,6 +46,7 @@ type Msg
     = Change String
 
 
+update : Msg -> Model -> Model
 update msg model =
     case msg of
         Change txt ->
@@ -56,23 +57,23 @@ update msg model =
 -- VIEW
 
 
+view : Model -> Html Msg
 view model =
-    Html.div []
-        [ Html.input
+    div []
+        [ input
             [ Html.Attributes.placeholder "Text to reverse"
             , Html.Attributes.value model.content
             , Html.Events.onInput Change
             ]
             []
-        , Html.div [] [ Html.text (palindromeCheck model.content) ]
+        , div [] [ text (palindromeCheck model.content) ]
         ]
 
 
 palindromeCheck : String -> String
 palindromeCheck txt =
-    case txt == String.reverse txt of
-        True ->
-            "This is a palindrome"
+    if txt == String.reverse txt then
+        "This is a palindrome"
 
-        False ->
-            "Not a palindrome"
+    else
+        "Not a palindrome"
