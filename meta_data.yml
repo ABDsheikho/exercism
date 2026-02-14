@@ -301,7 +301,7 @@ fsharp:
   square-root:
     iteration: 1
   squeaky-clean:
-    iteration: 0
+    iteration: 1
   strain:
     iteration: 0
   tisbury-treasure-hunt:
