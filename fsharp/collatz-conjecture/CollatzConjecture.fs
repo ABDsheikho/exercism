@@ -3,7 +3,7 @@ module CollatzConjecture
 let steps (number: int): int option = 
     let rec collatzHelper counter number =
         if number = 1 then
-            Some counter
+            counter
         elif number % 2 = 0 then
             collatzHelper (counter+1) (number / 2)
         else
@@ -11,4 +11,4 @@ let steps (number: int): int option =
     if number <= 0 then
         None
     else
-        collatzHelper 0 number
+        Some <| collatzHelper 0 number
