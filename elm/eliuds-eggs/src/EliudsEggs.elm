@@ -15,7 +15,9 @@ countOnes number counter =
         result = number // 2
         reminder = modBy 2 number
     in
-    if result == 0 then
+    if number == 0 then
+        0
+    else if result == 0 then
         counter + reminder
     else
         countOnes result (counter + reminder)
