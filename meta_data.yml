@@ -203,7 +203,7 @@ go:
   pangram:
     iteration: 1
   parsing-log-files:
-    iteration: 0
+    iteration: 1
   party-robot:
     iteration: 0
   pascals-triangle:
