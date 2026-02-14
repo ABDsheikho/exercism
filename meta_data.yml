@@ -149,7 +149,7 @@ elm:
     iteration: 1
 go:
   airport-robot:
-    iteration: 0
+    iteration: 1
   animal-magic:
     iteration: 0
   annalyns-infiltration:
