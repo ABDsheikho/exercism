@@ -31,42 +31,34 @@ func AddItem(bill, units map[string]int, item, unit string) bool {
 
 // RemoveItem removes an item from customer bill.
 func RemoveItem(bill, units map[string]int, item, unit string) bool {
-	var ok bool
-
-	_, ok = bill[item]
+	bVal, ok := bill[item]
 	// item in the bill
 	if ok != true {
 		return false
 	}
 
-	_, ok = units[unit]
+	uVal, ok := units[unit]
 	// unit in the units
 	if ok != true {
 		return false
 	}
 
-	// new quantity would less than 0
-	if bill[item] < units[unit] {
+	// new quantity would be less than 0
+	if bVal < uVal {
 		return false
 	}
 	// new quantity would be 0
-	if bill[item] == units[unit] {
+	if bVal == uVal {
 		delete(bill, item)
-		goto End
+		return true
 	}
-
+	// new quantity would be more than 0
 	bill[item] -= units[unit]
-
-End:
 	return true
 }
 
 // GetItem returns the quantity of an item that the customer has in his/her bill.
 func GetItem(bill map[string]int, item string) (int, bool) {
 	val, ok := bill[item]
-	// item in the bill
-	if ok != true {
-		return 0, ok
-	}
 	return val, ok
 }
