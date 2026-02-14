@@ -223,6 +223,6 @@ go:
   vehicle-purchase:
     iteration: 1
   weather-forecast:
-    iteration: 0
+    iteration: 1
   welcome-to-tech-palace:
     iteration: 0
