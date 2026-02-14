@@ -1,7 +1,5 @@
 module RomanNumerals exposing (toRoman)
 
-import Dict
-
 
 toRoman : Int -> String
 toRoman number =
