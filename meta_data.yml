@@ -154,3 +154,5 @@ go:
     iteration: 0
   annalyns-infiltration:
     iteration: 0
+  binary-search:
+    iteration: 0
