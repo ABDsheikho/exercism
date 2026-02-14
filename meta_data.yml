@@ -2,7 +2,7 @@ elm:
   acronym:
     iteration: 1
   allergies:
-    iteration: 0
+    iteration: 1
   all-your-base:
     iteration: 0
   anagram:
