@@ -73,3 +73,5 @@ elm:
     iteration: 0
   monster-attack:
     iteration: 0
+  nucleotide-count:
+    iteration: 0
