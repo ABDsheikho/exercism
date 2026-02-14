@@ -341,3 +341,5 @@ csharp:
     iteration: 0
   reverse-string:
     iteration: 0
+  square-root:
+    iteration: 0
