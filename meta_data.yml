@@ -343,3 +343,5 @@ csharp:
     iteration: 0
   square-root:
     iteration: 0
+  sum-of-multiples:
+    iteration: 0
