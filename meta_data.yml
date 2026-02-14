@@ -205,7 +205,7 @@ go:
   parsing-log-files:
     iteration: 1
   party-robot:
-    iteration: 0
+    iteration: 1
   pascals-triangle:
     iteration: 0
   reverse-string:
