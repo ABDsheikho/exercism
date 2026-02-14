@@ -88,7 +88,7 @@ elm:
   protein-translation:
     iteration: 1
   pythagorean-triplet:
-    iteration: 0
+    iteration: 1
   raindrops:
     iteration: 0
   reverse-string:
