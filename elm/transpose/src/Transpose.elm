@@ -1,6 +1,6 @@
 module Transpose exposing (transpose)
 
-import Array exposing (Array)
+import Array
 
 
 transpose : List String -> List String
