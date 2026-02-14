@@ -344,7 +344,7 @@ csharp:
   square-root:
     iteration: 1
   sum-of-multiples:
-    iteration: 0
+    iteration: 1
   tim-from-marketing:
     iteration: 0
   triangle:
