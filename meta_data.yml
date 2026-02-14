@@ -226,3 +226,6 @@ go:
     iteration: 1
   welcome-to-tech-palace:
     iteration: 2
+python:
+  all-your-base:
+    iteration: 0
