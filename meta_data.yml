@@ -69,3 +69,5 @@ elm:
     iteration: 0
   maze-maker:
     iteration: 0
+  minesweeper:
+    iteration: 0
