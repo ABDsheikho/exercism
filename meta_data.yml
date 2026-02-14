@@ -150,3 +150,5 @@ elm:
 go:
   airport-robot:
     iteration: 0
+  animal-magic:
+    iteration: 0
