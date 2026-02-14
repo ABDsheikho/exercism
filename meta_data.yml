@@ -245,3 +245,5 @@ python:
     iteration: 0
   reverse-string:
     iteration: 0
+  scrabble-score:
+    iteration: 0
