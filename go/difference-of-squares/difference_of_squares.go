@@ -1,9 +1,8 @@
 package diffsquares
 
-import "math"
-
 func SquareOfSum(n int) int {
-	return int(math.Pow(float64(n*(n+1)/2), 2))
+	val := n * (n + 1) / 2
+	return val * val
 }
 
 func SumOfSquares(n int) int {

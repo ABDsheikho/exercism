@@ -173,7 +173,7 @@ go:
   collatz-conjecture:
     iteration: 1
   difference-of-squares:
-    iteration: 1
+    iteration: 2
   election-day:
     iteration: 1
   expenses:
