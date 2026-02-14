@@ -8,14 +8,11 @@ clean1 str =
 
 clean2 : String -> String
 clean2 str =
-    let
-        newStr = clean1 str
-        noTaps = String.replace "\t" "[CTRL]" newStr
-        noNewLines = String.replace "\n" "[CTRL]" noTaps
-        noNewAgainLines = String.replace "\r" "[CTRL]" noNewLines
-    in
-    noNewAgainLines
-
+    str
+    |> clean1
+    |> String.replace "\t" "[CTRL]"
+    |> String.replace "\n" "[CTRL]"
+    |> String.replace "\r" "[CTRL]"
 
 clean3 : String -> String
 clean3 str =
