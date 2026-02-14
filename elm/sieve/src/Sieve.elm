@@ -1,7 +1,5 @@
 module Sieve exposing (primes)
 
-import Dict exposing (Dict)
-
 
 primes : Int -> List Int
 primes limit =
