@@ -12,11 +12,26 @@ You can learn more here: https://en.wikipedia.org/wiki/Enumerated_type
 
 # Possible sublist categories.
 # Change the values as you see fit.
-SUBLIST = None
-SUPERLIST = None
-EQUAL = None
-UNEQUAL = None
+SUBLIST = 1
+SUPERLIST = 2
+EQUAL = 3
+UNEQUAL = 4
+
+
+def contains(sublist, mainlist):
+    sublist_length = len(sublist)
+    mainlist_length = len(mainlist)
+    for idx in range(mainlist_length - sublist_length + 1):
+        if mainlist[idx : idx + sublist_length] == sublist:
+            return True
+    return False
 
 
 def sublist(list_one, list_two):
-    pass
+    if list_one == list_two:
+        return EQUAL
+    if len(list_one) < len(list_two) and contains(list_one, list_two):
+        return SUBLIST
+    if len(list_one) > len(list_two) and contains(list_two, list_one):
+        return SUPERLIST
+    return UNEQUAL
