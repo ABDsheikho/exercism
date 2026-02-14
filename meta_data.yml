@@ -222,3 +222,5 @@ go:
     iteration: 0
   vehicle-purchase:
     iteration: 0
+  weather-forecast:
+    iteration: 0
