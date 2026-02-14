@@ -67,3 +67,5 @@ elm:
     iteration: 0
   matching-brackets:
     iteration: 0
+  maze-maker:
+    iteration: 0
