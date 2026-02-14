@@ -9,14 +9,9 @@ static class LogLine
     {
         var firstLetterIndex = logLine.IndexOf('[') + 1;
         var rightBracketIndex = logLine.IndexOf(']');
-        var length = rightBracketIndex - firstLetterIndex;
-        return logLine.Substring(firstLetterIndex, length).ToLower();
+        return logLine[firstLetterIndex..rightBracketIndex].ToLower();
     }
 
-    public static string Reformat(string logLine)
-    {
-        var level = LogLine.LogLevel(logLine);
-        var message = LogLine.Message(logLine);
-        return $"{message} ({level})";
-    }
+    public static string Reformat(string logLine) =>
+        $"{Message(logLine)} ({LogLevel(logLine)})";
 }
