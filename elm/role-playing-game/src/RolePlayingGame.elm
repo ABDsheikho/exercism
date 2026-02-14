@@ -1,6 +1,7 @@
 module RolePlayingGame exposing (Player, castSpell, introduce, revive)
 
 import Basics exposing (max)
+import Maybe
 
 type alias Player =
     { name : Maybe String
@@ -12,11 +13,7 @@ type alias Player =
 
 introduce : Player -> String
 introduce { name } =
-    case name of
-        Nothing ->
-            "Mighty Magician"
-        Just someName ->
-            someName
+    Maybe.withDefault "Mighty Magician" name 
 
 
 revive : Player -> Maybe Player

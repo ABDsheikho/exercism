@@ -98,7 +98,7 @@ elm:
   robot-simulator:
     iteration: 2
   role-playing-game:
-    iteration: 1
+    iteration: 2
   roman-numerals:
     iteration: 1
   run-length-encoding:
