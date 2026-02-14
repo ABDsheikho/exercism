@@ -1,14 +1,12 @@
 module CollatzConjecture
 
-let steps (number: int): int option = 
+let steps (number: int) : int option =
     let rec collatzHelper counter number =
-        if number = 1 then
-            counter
-        elif number % 2 = 0 then
-            collatzHelper (counter+1) (number / 2)
-        else
-            collatzHelper (counter+1) (3*number+1)
-    if number <= 0 then
-        None
-    else
-        Some <| collatzHelper 0 number
+        match (number, number % 2) with
+        | (1, _) -> counter
+        | (_, 0) -> collatzHelper (counter + 1) (number / 2)
+        | _ -> collatzHelper (counter + 1) (3 * number + 1)
+
+    match number with
+    | number when number <= 0 -> None
+    | _ -> Some <| collatzHelper 0 number

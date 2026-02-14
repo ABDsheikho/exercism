@@ -273,7 +273,7 @@ fsharp:
   clock:
     iteration: 2
   collatz-conjecture:
-    iteration: 2
+    iteration: 3
   difference-of-squares:
     iteration: 1
   guessing-game:
