@@ -277,7 +277,7 @@ fsharp:
   difference-of-squares:
     iteration: 1
   guessing-game:
-    iteration: 0
+    iteration: 1
   hello-world:
     iteration: 0
   high-scores:

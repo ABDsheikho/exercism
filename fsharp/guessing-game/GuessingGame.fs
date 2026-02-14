@@ -1,3 +1,8 @@
 module GuessingGame
 
-let reply (guess: int): string = failwith "Please implement the 'reply' function"
+let reply (guess: int): string = 
+    match guess with
+    | 41 | 43 -> "So close"
+    | guess when guess < 41 -> "Too low"
+    | guess when guess > 43 -> "Too high"
+    | _ -> "Correct"
