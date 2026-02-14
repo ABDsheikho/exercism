@@ -339,3 +339,5 @@ csharp:
     iteration: 0
   phone-number-analysis:
     iteration: 0
+  reverse-string:
+    iteration: 0
