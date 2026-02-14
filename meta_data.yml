@@ -220,3 +220,5 @@ go:
     iteration: 0
   triangle:
     iteration: 0
+  vehicle-purchase:
+    iteration: 0
