@@ -17,8 +17,7 @@ largestProduct span series =
 
 toDigits : String -> List Int
 toDigits =
-    String.toList
-        >> List.map String.fromChar
+    String.split ""
         >> List.filterMap String.toInt
 
 
