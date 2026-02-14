@@ -26,17 +26,10 @@ let rateActivity (activity: Activity): Approval =
     match activity with
     | BoardGame -> No
     | Chill -> No
-    | Movie g -> 
-        match g with
-        | Romance -> Yes
-        | _ -> No
-    | Restaurant c ->
-        match c with
-        | Korean -> Yes
-        | Turkish -> Maybe
-    | Walk distance ->
-        match distance with
-        | distance when distance < 3 -> Yes
-        | distance when distance < 5 -> Maybe
-        | _ -> No
+    | Movie Romance -> Yes
+    | Restaurant Korean -> Yes
+    | Restaurant Turkish -> Maybe
+    | Walk distance when distance < 3 -> Yes
+    | Walk distance when distance < 5 -> Maybe
+    | _ -> No
 
