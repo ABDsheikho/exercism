@@ -10,10 +10,7 @@ distance left right =
             leftList = String.toList left
             rightList = String.toList right
         in
-        List.map2 
-            (\v1 v2 -> v1 /= v2) 
-            leftList 
-            rightList
+        List.map2 (/=) leftList rightList
             |> List.filter identity
             |> List.length
             |> Ok

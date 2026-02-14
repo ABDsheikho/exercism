@@ -48,7 +48,7 @@ elm:
   grains:
     iteration: 2
   hamming:
-    iteration: 1
+    iteration: 2
   hello-world:
     iteration: 1
   isogram:
