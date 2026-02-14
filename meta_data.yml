@@ -104,7 +104,7 @@ elm:
   run-length-encoding:
     iteration: 1
   scrabble-score:
-    iteration: 0
+    iteration: 1
   secure-treasure-chest:
     iteration: 0
   series:
