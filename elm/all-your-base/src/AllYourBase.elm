@@ -8,13 +8,13 @@ rebase inBase digits outBase =
             inBase < 2 || outBase < 2
 
         allZeros =
-            List.all (\x -> x == 0) digits
+            List.all ((==) 0) digits
 
         anyNegative =
-            List.any (\x -> x < 0) digits
+            List.any ((>) 0) digits
 
         biggerThanBase =
-            List.any (\x -> x >= inBase) digits
+            List.any ((<=) inBase) digits
 
         invalid =
             invalidBase
@@ -26,7 +26,7 @@ rebase inBase digits outBase =
         ( _ :: _, False ) ->
             digits
                 |> toBaseTen inBase
-                |> toBaseAny outBase
+                |> toBase outBase
                 |> Just
 
         _ ->
@@ -41,19 +41,19 @@ toBaseTen inBase digits =
         |> List.sum
 
 
-toBaseAny : Int -> Int -> List Int
-toBaseAny outBase number =
+toBase : Int -> Int -> List Int
+toBase outBase number =
     let
-        toBaseAnyHelper acc outBse num =
+        toBaseHelper acc outBse num =
             if num == 0 then
                 acc
 
             else
                 (acc
                     |> (::) (remainderBy outBse num)
-                    |> toBaseAnyHelper
+                    |> toBaseHelper
                 )
                     outBse
                     (num // outBse)
     in
-    toBaseAnyHelper [] outBase number
+    toBaseHelper [] outBase number
