@@ -136,7 +136,7 @@ elm:
   treasure-factory:
     iteration: 1
   triangle:
-    iteration: 0
+    iteration: 1
   two-fer:
     iteration: 0
   valentines-day:
