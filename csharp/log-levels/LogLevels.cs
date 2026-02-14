@@ -1,18 +1,22 @@
+using System;
+
 static class LogLine
 {
-    public static string Message(string logLine)
-    {
-        throw new NotImplementedException("Please implement the (static) LogLine.Message() method");
-    }
+    public static string Message(string logLine) =>
+        logLine.Split(':')[1].Trim();
 
     public static string LogLevel(string logLine)
     {
-        throw new NotImplementedException("Please implement the (static) LogLine.LogLevel() method");
+        var firstLetterIndex = logLine.IndexOf('[') + 1;
+        var rightBracketIndex = logLine.IndexOf(']');
+        var length = rightBracketIndex - firstLetterIndex;
+        return logLine.Substring(firstLetterIndex, length).ToLower();
     }
 
     public static string Reformat(string logLine)
     {
-        throw new NotImplementedException("Please implement the (static) LogLine.Reformat() method");
+        var level = LogLine.LogLevel(logLine);
+        var message = LogLine.Message(logLine);
+        return $"{message} ({level})";
     }
 }
-
