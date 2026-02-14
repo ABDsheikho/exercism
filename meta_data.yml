@@ -206,3 +206,5 @@ go:
     iteration: 0
   party-robot:
     iteration: 0
+  pascals-triangle:
+    iteration: 0
