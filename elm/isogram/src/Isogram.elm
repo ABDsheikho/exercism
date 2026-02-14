@@ -26,9 +26,9 @@ lastElementFirst list =
     case rev of
     [] -> 
         rev
-    [a] ->
+    [_] ->
         rev
-    [a, b] ->
+    [_, _] ->
         rev
     tail::revBody ->
         tail:: List.reverse revBody
