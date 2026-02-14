@@ -360,3 +360,5 @@ c:
     iteration: 2
   darts:
     iteration: 0
+  isogram:
+    iteration: 0
