@@ -92,7 +92,7 @@ elm:
   raindrops:
     iteration: 1
   reverse-string:
-    iteration: 0
+    iteration: 1
   rna-transcription:
     iteration: 0
   robot-simulator:
