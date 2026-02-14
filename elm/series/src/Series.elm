@@ -12,7 +12,7 @@ slices size input =
                 acc
             else
                 acc
-                    |> (::) ( String.slice idx ( idx + size ) input )
+                    |> (::) (String.slice idx ( idx + size ) input)
                     |> slicesHelper ( idx - 1 )
     in
     if size == 0 then
@@ -25,6 +25,6 @@ slices size input =
         Err "slice length cannot be greater than series length"
     else
         slicesHelper ( len - size ) []
-            |> List.map ( String.split "" )
-            |> List.map ( List.map ( String.toInt >> Maybe.withDefault 0 ) )
+            |> List.map String.toList
+            |> List.map (List.map (\v -> Char.toCode v - Char.toCode '0') )
             |> Ok

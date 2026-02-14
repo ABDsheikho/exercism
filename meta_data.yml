@@ -108,7 +108,7 @@ elm:
   secure-treasure-chest:
     iteration: 1
   series:
-    iteration: 1
+    iteration: 2
   sieve:
     iteration: 1
   space-age:
