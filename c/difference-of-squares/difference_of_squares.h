@@ -6,4 +6,3 @@ unsigned int square_of_sum(unsigned int number);
 unsigned int difference_of_squares(unsigned int number);
 
 #endif
-
