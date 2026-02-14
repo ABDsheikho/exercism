@@ -101,3 +101,5 @@ elm:
     iteration: 0
   roman-numerals:
     iteration: 0
+  run-length-encoding:
+    iteration: 0
