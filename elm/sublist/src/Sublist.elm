@@ -38,14 +38,11 @@ contains subList mainList =
                 |> List.all identity
     in
     case (mainList, lengthCheck, valuesCheck) of
-        (_, False, _) -> 
+        ( _, False, _ ) -> 
             False
-
-        (_, _, True) -> 
+        ( _, _, True ) -> 
             True
-
-        ([], _, False) -> 
+        ( [], _, False ) -> 
             False
-
-        (h2::t2, _, False) -> 
+        ( _ :: t2, _, False ) -> 
             contains subList t2
