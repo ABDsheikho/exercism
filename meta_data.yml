@@ -13,3 +13,5 @@ elm:
     iteration: 0
   atbash-cipher:
     iteration: 0
+  bandwagoner:
+    iteration: 0
