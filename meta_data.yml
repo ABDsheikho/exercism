@@ -214,3 +214,5 @@ go:
     iteration: 0
   sorting-room:
     iteration: 0
+  sum-of-multiples:
+    iteration: 0
