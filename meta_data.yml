@@ -365,3 +365,5 @@ c:
 zig:
   collatz-conjecture:
     iteration: 0
+  difference-of-squares:
+    iteration: 0
