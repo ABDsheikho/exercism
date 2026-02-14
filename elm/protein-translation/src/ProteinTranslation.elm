@@ -8,7 +8,7 @@ type Error
 
 
 type RNA name
-    = Protein name
+    = Protein String
     | Stop
 
 
