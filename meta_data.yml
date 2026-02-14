@@ -193,7 +193,7 @@ go:
   lasagna-master:
     iteration: 1
   logs-logs-logs:
-    iteration: 0
+    iteration: 1
   matrix:
     iteration: 0
   meteorology:
