@@ -172,3 +172,5 @@ go:
     iteration: 0
   collatz-conjecture:
     iteration: 0
+  difference-of-squares:
+    iteration: 0
