@@ -5,11 +5,27 @@ import Regex exposing (Regex)
 
 getNumber : String -> Maybe String
 getNumber phoneNumber =
+    validatePhoneNumber phoneNumber 10 "1" "^[2-9]\\d{2}[2-9]\\d{2}\\d{4}$"
+
+
+validatePhoneNumber : String -> Int -> String -> String -> Maybe String
+validatePhoneNumber phoneNumber figures countryCode pattern =
     phoneNumber
-        |> String.filter Char.isDigit
-        |> validateCountryCode 10 "1"
+        |> cleanPhoneNumber
         |> Maybe.andThen
-            (validatePhoneNumberStructure "^[2-9]\\d{2}[2-9]\\d{2}\\d{4}$")
+            (validateCountryCode figures countryCode)
+        |> Maybe.andThen
+            (validateStructure pattern)
+
+
+cleanPhoneNumber : String -> Maybe String
+cleanPhoneNumber phoneNumber =
+    let
+        digits = String.filter Char.isDigit phoneNumber
+    in
+    case digits of
+        "" -> Nothing
+        _ -> Just digits
 
 
 validateCountryCode : Int -> String -> String -> Maybe String
@@ -33,8 +49,8 @@ validateCountryCode figures countryCode phoneNumber =
             Nothing
 
 
-validatePhoneNumberStructure : String -> String -> Maybe String
-validatePhoneNumberStructure pattern phoneNumber =
+validateStructure : String -> String -> Maybe String
+validateStructure pattern phoneNumber =
     let
         match : String -> Regex
         match ptrn =
