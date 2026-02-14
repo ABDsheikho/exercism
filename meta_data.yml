@@ -228,7 +228,7 @@ go:
     iteration: 2
 python:
   all-your-base:
-    iteration: 1
+    iteration: 2
   bob:
     iteration: 1
   collatz-conjecture:
