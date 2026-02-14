@@ -179,7 +179,7 @@ go:
   expenses:
     iteration: 1
   grains:
-    iteration: 0
+    iteration: 1
   gross-store:
     iteration: 0
   hello-world:
