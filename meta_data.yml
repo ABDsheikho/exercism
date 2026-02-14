@@ -270,3 +270,5 @@ fsharp:
     iteration: 0
   cars-assemble:
     iteration: 0
+  clock:
+    iteration: 0
