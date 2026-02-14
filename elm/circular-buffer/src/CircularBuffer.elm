@@ -49,5 +49,5 @@ read (CircularBuffer len size lst) =
 
 
 clear : CircularBuffer a -> CircularBuffer a
-clear (CircularBuffer len size lst) =
+clear (CircularBuffer _ size _) =
     new size

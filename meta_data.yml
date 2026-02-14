@@ -24,7 +24,7 @@ elm:
   bob:
     iteration: 2
   circular-buffer:
-    iteration: 1
+    iteration: 2
   collatz-conjecture:
     iteration: 1
   complex-numbers:
