@@ -264,3 +264,5 @@ fsharp:
     iteration: 0
   bird-watcher:
     iteration: 0
+  bob:
+    iteration: 0
