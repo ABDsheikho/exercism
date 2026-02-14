@@ -56,5 +56,4 @@ studentsInGrade grade school =
 allStudents : School -> List Student
 allStudents school =
     Dict.values school
-        |> List.map List.sort
-        |> List.concat
+        |> List.concatMap List.sort
