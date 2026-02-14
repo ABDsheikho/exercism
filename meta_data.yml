@@ -32,7 +32,7 @@ elm:
   custom-set:
     iteration: 1
   difference-of-squares:
-    iteration: 0
+    iteration: 1
   eliuds-eggs:
     iteration: 0
   etl:
