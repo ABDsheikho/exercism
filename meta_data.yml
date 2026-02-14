@@ -320,7 +320,7 @@ csharp:
   bob:
     iteration: 1
   cars-assemble:
-    iteration: 0
+    iteration: 1
   difference-of-squares:
     iteration: 0
   hello-world:
