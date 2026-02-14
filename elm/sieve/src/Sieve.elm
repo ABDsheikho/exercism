@@ -34,10 +34,36 @@ recursiveSieve receiver limit numberList =
 -}
 stepRange : Int -> Int -> Int -> List Int
 stepRange start end step =
-    (end - start) // step
-        |> List.range 0
-        |> List.map ((*) step)
-        |> List.map ((+) start)
+    stepRangeBuilder start end step []
+
+
+
+{-
+   I could have *and I did* implemented stepRange as:
+
+   stepRange : Int -> Int -> Int -> List Int
+   stepRange start end step =
+       (end - start) // step
+           |> List.range 0
+           |> List.map ((*) step)
+           |> List.map ((+) start)
+
+   and although its more efficient in both memory and time complexity,
+   but it will raise an analysis error for using (//) function.
+-}
+
+
+{-
+   stepRangeBuilder is build function for `stepRange`.
+-}
+stepRangeBuilder : Int -> Int -> Int -> List Int -> List Int
+stepRangeBuilder start end step initialList =
+    if start > end then
+        initialList
+    else
+        initialList
+            ++ [ start ]
+            |> stepRangeBuilder (start + step) end step
 
 
 {-
