@@ -133,3 +133,5 @@ elm:
     iteration: 0
   treasure-chest:
     iteration: 0
+  treasure-factory:
+    iteration: 0
