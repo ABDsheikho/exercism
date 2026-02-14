@@ -8,21 +8,12 @@ type ListComparison
     | Unequal
 
 
-sublist : List Int -> List Int -> ListComparison
+sublist : List a -> List a -> ListComparison
 sublist alist blist =
-    let
-        stringIt : List Int -> String
-        stringIt list =
-            List.map String.fromInt list
-                |> String.concat
-
-        aString = stringIt alist
-        bString = stringIt blist
-    in
     case 
         ( compare (List.length alist) (List.length blist) 
-        , String.contains aString bString
-        , String.contains bString aString
+        , contains alist blist
+        , contains blist alist
         )
     of
         ( EQ, True, True ) ->
@@ -33,3 +24,28 @@ sublist alist blist =
             Superlist
         _ ->
             Unequal
+
+{-| cheak if mainList contains subList
+-}
+contains : List a -> List a -> Bool
+contains subList mainList =
+    let
+        lengthCheck = 
+            List.length subList <= List.length mainList
+
+        valuesCheck = 
+            List.map2 (==) subList mainList
+                |> List.all identity
+    in
+    case (mainList, lengthCheck, valuesCheck) of
+        (_, False, _) -> 
+            False
+
+        (_, _, True) -> 
+            True
+
+        ([], _, False) -> 
+            False
+
+        (h2::t2, _, False) -> 
+            contains subList t2

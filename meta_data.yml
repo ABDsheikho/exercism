@@ -118,7 +118,7 @@ elm:
   strain:
     iteration: 2
   sublist:
-    iteration: 2
+    iteration: 3
   sum-of-multiples:
     iteration: 2
   ticket-please:
