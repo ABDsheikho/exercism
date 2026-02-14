@@ -91,3 +91,5 @@ elm:
     iteration: 0
   raindrops:
     iteration: 0
+  reverse-string:
+    iteration: 0
