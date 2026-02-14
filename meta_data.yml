@@ -56,7 +56,7 @@ elm:
   largest-series-product:
     iteration: 2
   leap:
-    iteration: 2
+    iteration: 3
   list-ops:
     iteration: 1
   lucians-luscious-lasagna:
