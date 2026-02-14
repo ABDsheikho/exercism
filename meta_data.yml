@@ -134,7 +134,7 @@ elm:
   treasure-chest:
     iteration: 1
   treasure-factory:
-    iteration: 0
+    iteration: 1
   triangle:
     iteration: 0
   two-fer:
