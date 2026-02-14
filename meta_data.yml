@@ -49,3 +49,5 @@ elm:
     iteration: 0
   hamming:
     iteration: 0
+  hello-world:
+    iteration: 0
