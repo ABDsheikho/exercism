@@ -299,7 +299,7 @@ fsharp:
   reverse-string:
     iteration: 1
   square-root:
-    iteration: 0
+    iteration: 1
   squeaky-clean:
     iteration: 0
   strain:
