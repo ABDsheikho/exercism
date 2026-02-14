@@ -364,7 +364,7 @@ c:
     iteration: 0
 zig:
   collatz-conjecture:
-    iteration: 1
+    iteration: 2
   difference-of-squares:
     iteration: 1
   hello-world:
