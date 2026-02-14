@@ -143,3 +143,5 @@ elm:
     iteration: 0
   word-count:
     iteration: 0
+  wordy:
+    iteration: 0
