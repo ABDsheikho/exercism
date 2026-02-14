@@ -14,6 +14,7 @@ insert : Int -> Set -> Set
 insert element (Set set) =
     if List.member element set then
         Set set
+
     else
         element :: set
             |> List.sort
@@ -27,7 +28,15 @@ toList (Set set) =
 
 fromList : List Int -> Set
 fromList elements =
-    List.foldl (\x acc -> if List.member x acc then acc else x::acc) [] elements
+    let
+        insertUnique val acc = 
+            if List.member val acc then 
+                acc
+
+            else 
+                val :: acc
+    in
+    List.foldl insertUnique [] elements
         |> List.reverse
         |> Set
 
@@ -49,62 +58,20 @@ equal (Set set1) (Set set2) =
 
 union : Set -> Set -> Set
 union (Set set1) (Set set2) =
-    let
-        compUnion : List a -> List a -> List a -> List a
-        compUnion list1 list2 acc =
-            case list1 of
-                [] ->
-                     List.reverse acc ++ list2
-                head::tail ->
-                    if List.member head list2 then
-                        compUnion
-                            tail
-                            (List.filter (\x -> x /= head) list2)
-                            (head::acc)
-                    else
-                        compUnion tail list2 (head::acc)
-    in
-    compUnion set1 set2 []
-        |> Set
+    set1 ++ set2
+        |> fromList
 
 
 intersect : Set -> Set -> Set
 intersect (Set set1) (Set set2) =
-    let
-        compIntersect : List a -> List a -> List a -> List a
-        compIntersect list1 list2 acc =
-            case list1 of
-                [] ->
-                     List.reverse acc
-                head::tail ->
-                    if List.member head list2 then
-                        compIntersect
-                            tail
-                            (List.filter (\x -> x /= head) list2)
-                            (head::acc)
-                    else
-                        compIntersect tail list2 acc
-    in
-    compIntersect set1 set2 []
-        |> Set
+    List.filter (\x -> List.member x set2) set1
+        |> fromList
 
 
 diff : Set -> Set -> Set
 diff (Set set1) (Set set2) =
-    let
-        compDiff : List a -> List a -> List a -> List a
-        compDiff list1 list2 acc =
-            case list1 of
-                [] ->
-                     List.reverse acc
-                head::tail ->
-                    if List.member head list2 then
-                        compDiff tail list2 acc
-                    else
-                        compDiff tail list2 (head::acc)
-    in
-    compDiff set1 set2 []
-        |> Set
+    List.filter (\x -> not <| List.member x set2) set1
+        |> fromList
 
 
 subset : Set -> Set -> Bool
@@ -115,9 +82,5 @@ subset (Set set1) (Set set2) =
 
 disjoint : Set -> Set -> Bool
 disjoint set1 set2 =
-    case 
-        intersect set1 set2
-            |> toList
-    of
-        [] -> True
-        _ -> False
+    intersect set1 set2
+        |> isEmpty

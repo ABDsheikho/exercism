@@ -30,7 +30,7 @@ elm:
   complex-numbers:
     iteration: 2
   custom-set:
-    iteration: 2
+    iteration: 3
   difference-of-squares:
     iteration: 2
   eliuds-eggs:
