@@ -90,7 +90,7 @@ elm:
   pythagorean-triplet:
     iteration: 1
   raindrops:
-    iteration: 0
+    iteration: 1
   reverse-string:
     iteration: 0
   rna-transcription:
