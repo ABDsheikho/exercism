@@ -1,10 +1,21 @@
 module CarsAssemble
 
 let successRate (speed: int): float =
-    failwith "Please implement the 'successRate' function"
+    if speed <= 0 then
+        0.0
+    elif 1 <= speed && speed < 5 then
+        1.0
+    elif 5 <= speed && speed < 9 then
+        0.9
+    elif 9 <= speed && speed < 10 then
+        0.8
+    else
+        0.77
+
+let carsPerOneHour = 221
 
 let productionRatePerHour (speed: int): float =
-    failwith "Please implement the 'productionRatePerHour' function"
+    successRate(speed) * float(speed * carsPerOneHour)
 
 let workingItemsPerMinute (speed: int): int =
-    failwith "Please implement the 'workingItemsPerMinute' function"
+    int(int(productionRatePerHour(speed)) / 60)
