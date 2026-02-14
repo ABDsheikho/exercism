@@ -338,7 +338,7 @@ csharp:
   need-for-speed:
     iteration: 1
   phone-number-analysis:
-    iteration: 0
+    iteration: 1
   reverse-string:
     iteration: 0
   square-root:
