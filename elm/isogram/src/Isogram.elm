@@ -14,12 +14,11 @@ isIsogram sentence =
     let
         charList = 
             sentence
-            |> String.replace "-" ""
-            |> String.replace " " ""
-            |> String.toLower
-            |> String.toList
+                |> String.filter Char.isAlpha
+                |> String.toLower
+                |> String.toList
     in
     charList
-    |> Set.fromList
-    |> Set.size
-    |> (==) (List.length charList)
+        |> Set.fromList
+        |> Set.size
+        |> (==) (List.length charList)

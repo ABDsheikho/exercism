@@ -52,7 +52,7 @@ elm:
   hello-world:
     iteration: 1
   isogram:
-    iteration: 4
+    iteration: 5
   largest-series-product:
     iteration: 2
   leap:
