@@ -39,3 +39,5 @@ elm:
     iteration: 0
   gigasecond:
     iteration: 0
+  go:
+    iteration: 0
