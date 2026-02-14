@@ -234,7 +234,7 @@ python:
   collatz-conjecture:
     iteration: 1
   difference-of-squares:
-    iteration: 0
+    iteration: 1
   guidos-gorgeous-lasagna:
     iteration: 0
   hello-world:
