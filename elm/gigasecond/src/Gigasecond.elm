@@ -5,5 +5,6 @@ import Time
 
 add : Time.Posix -> Time.Posix
 add timestamp =
-    Debug.todo "Please implement this function"
-
+    Time.posixToMillis timestamp
+        |> (+) ( 10 ^ 12 )
+        |> Time.millisToPosix 
