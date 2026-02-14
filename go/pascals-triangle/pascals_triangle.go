@@ -5,6 +5,7 @@ package pascal
 
 import (
 	"errors"
+	"sync"
 )
 
 var ErrorOutOffBoundary error = errors.New("arguments are out off boundaries")
@@ -41,13 +42,17 @@ func Row(r int) ([]int, error) {
 // note: the result is limited to the integer's size,
 // and an integer overflow can easily occur.
 func BinomialCoefficient(n, k int) int {
-	val, ok := binCofCache[param{n, k}]
-	if ok {
-		return val
+	value, exists := binCofCache.Load(param{n, k})
+	if exists {
+        // because value is of type any
+		if intVal, ok := value.(int); ok {
+			return intVal
+		}
 	}
 
+	var val int
 	defer func() {
-		binCofCache[param{n, k}] = val
+		binCofCache.Store(param{n, k}, val)
 	}()
 
 	switch {
@@ -60,17 +65,24 @@ func BinomialCoefficient(n, k int) int {
 	default:
 		val = BinomialCoefficient(n-1, k) + BinomialCoefficient(n-1, k-1)
 	}
+	binCofCache.Store(param{n, k}, val)
 
 	return val
 }
 
-// using caching technic to speedup the recursive computation of
-// BinomialCoefficient
+
+// binCofCache is concurrent-safe map that used to cache BinomialCoefficient
+// results and access it without the need to recalculate existing results.
+// 
+// this technic to used speedup the recursive computation of
+// BinomialCoefficient.
 //
-// a map of parameter-result pair
-var binCofCache map[param]int = map[param]int{
-	{0, 0}: 1,
-}
+// sync.Map does NOT cast types on its keys and values stored within its
+// structure, so the expected types are equivalent to:
+// 
+// 	var binCofCache map[param]int
+// 
+var binCofCache sync.Map
 
 // param struct represents the parameter passed to BinomialCoefficient
 type param struct {
