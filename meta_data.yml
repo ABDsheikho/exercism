@@ -26,7 +26,7 @@ elm:
   circular-buffer:
     iteration: 1
   collatz-conjecture:
-    iteration: 0
+    iteration: 1
   complex-numbers:
     iteration: 0
   custom-set:
