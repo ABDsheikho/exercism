@@ -253,3 +253,6 @@ python:
     iteration: 1
   sublist:
     iteration: 2
+fsharp:
+  accumulate:
+    iteration: 0
