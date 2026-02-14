@@ -295,7 +295,7 @@ fsharp:
   perfect-numbers:
     iteration: 1
   pizza-pricing:
-    iteration: 0
+    iteration: 1
   reverse-string:
     iteration: 0
   square-root:
