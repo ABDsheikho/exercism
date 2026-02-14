@@ -243,3 +243,5 @@ python:
     iteration: 0
   pangram:
     iteration: 0
+  reverse-string:
+    iteration: 0
