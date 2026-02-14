@@ -281,7 +281,7 @@ fsharp:
   hello-world:
     iteration: 1
   high-scores:
-    iteration: 0
+    iteration: 1
   interest-is-interesting:
     iteration: 0
   leap:
