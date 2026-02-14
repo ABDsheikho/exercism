@@ -184,3 +184,5 @@ go:
     iteration: 0
   hello-world:
     iteration: 0
+  interest-is-interesting:
+    iteration: 0
