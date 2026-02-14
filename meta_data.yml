@@ -86,7 +86,7 @@ elm:
   phone-number:
     iteration: 1
   protein-translation:
-    iteration: 0
+    iteration: 1
   pythagorean-triplet:
     iteration: 0
   raindrops:
