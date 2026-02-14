@@ -169,7 +169,7 @@ go:
   census:
     iteration: 1
   chessboard:
-    iteration: 0
+    iteration: 1
   collatz-conjecture:
     iteration: 0
   difference-of-squares:
