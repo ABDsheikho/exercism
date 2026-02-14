@@ -208,3 +208,5 @@ go:
     iteration: 0
   pascals-triangle:
     iteration: 0
+  reverse-string:
+    iteration: 0
