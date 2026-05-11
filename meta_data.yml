@@ -375,3 +375,5 @@ zig:
     iteration: 0
   isogram:
     iteration: 0
+  pangram:
+    iteration: 0
