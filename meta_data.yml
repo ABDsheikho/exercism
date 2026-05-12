@@ -391,3 +391,5 @@ zig:
     iteration: 0
   sieve:
     iteration: 0
+  triangle:
+    iteration: 0
