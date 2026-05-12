@@ -1,8 +1,12 @@
-pub fn square(index: usize) ChessboardError!u64 {
-    _ = index;
-    @compileError("please implement the square function");
+pub const ChessboardError = error{
+    IndexOutOfBounds,
+};
+
+pub fn square(comptime index: usize) ChessboardError!u64 {
+    if (index < 1 or index > 64) return ChessboardError.IndexOutOfBounds;
+    return @as(u64, 1 << (index - 1));
 }
 
 pub fn total() u64 {
-    @compileError("please implement the total function");
+    return ~@as(u64, 0);
 }
