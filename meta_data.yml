@@ -377,3 +377,5 @@ zig:
     iteration: 2
   pangram:
     iteration: 2
+  reverse-string:
+    iteration: 0
