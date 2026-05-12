@@ -9,5 +9,6 @@ pub fn isIsogram(str: []const u8) bool {
             char_set.set(std.ascii.toLower(char) - 'a');
         }
     }
+
     return char_set.count() == counter;
 }

@@ -374,6 +374,6 @@ zig:
   darts:
     iteration: 0
   isogram:
-    iteration: 0
+    iteration: 1
   pangram:
     iteration: 2
