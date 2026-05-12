@@ -1,17 +1,18 @@
-const ascii = @import("std").ascii;
+const eng_size = 26;
 
 pub fn isPangram(str: []const u8) bool {
-    const eng_size = 26;
-    var alphas: [eng_size]u8 = undefined;
-    var counter: u8 = 0;
+    if (str.len < eng_size) return false;
 
-    var idx: u8 = 0;
+    var alphas: [eng_size]bool = undefined;
+
     for (str) |char| {
-        if (!ascii.isAlphabetic(char)) continue;
-        idx = ascii.toLower(char) - 'a';
-        alphas[idx] = 1;
+        switch (char) {
+            'A'...'Z' => alphas[char - 'A'] = true,
+            'a'...'z' => alphas[char - 'a'] = true,
+            else => continue,
+        }
     }
-    return eng_size == for (alphas) |v| {
-        if (v == 1) counter += 1;
-    } else counter;
+    return for (alphas) |v| {
+        if (!v) break false;
+    } else true;
 }
