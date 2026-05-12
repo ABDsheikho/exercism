@@ -380,7 +380,7 @@ zig:
   reverse-string:
     iteration: 2
   bob:
-    iteration: 1
+    iteration: 2
   grains:
     iteration: 0
   etl:

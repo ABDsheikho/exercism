@@ -13,7 +13,7 @@ pub fn response(s: []const u8) []const u8 {
     // if we got here, this means char isn't whitespace.
 
     // we need to check for overlapped patters.
-    var matcher: u4 = 0b00;
+    var matcher: u2 = 0b00;
 
     // is char `?`?
     if (s[i - 1] == '?') matcher |= 0b01;
