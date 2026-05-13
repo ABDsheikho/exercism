@@ -14,11 +14,7 @@ pub const Triangle = struct {
         if (b + c < a) return TriangleError.Invalid;
         if (c + a < b) return TriangleError.Invalid;
 
-        var t: Triangle = undefined;
-        t.a = a;
-        t.b = b;
-        t.c = c;
-        return t;
+        return Triangle{ .a = a, .b = b, .c = c };
     }
 
     pub fn isEquilateral(self: Triangle) bool {
@@ -30,6 +26,6 @@ pub const Triangle = struct {
     }
 
     pub fn isScalene(self: Triangle) bool {
-        return !(isEquilateral(self) or isIsosceles(self));
+        return !isIsosceles(self);
     }
 };
