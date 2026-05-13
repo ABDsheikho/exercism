@@ -1,34 +1,47 @@
+const mem = @import("std").mem;
 const ascii = @import("std").ascii;
+
+const Matcher = enum(usize) {
+    nothing = 0b00,
+    question = 0b01,
+    yelling = 0b10,
+    yellingAndQuestioning = 0b11,
+
+    fn observe_pattern(self: *Matcher, value: Matcher) void {
+        // doing bitwise Or operation.
+        self.* = @enumFromInt(@intFromEnum(self.*) | @intFromEnum(value));
+    }
+};
 
 pub fn response(s: []const u8) []const u8 {
     // checking `s` right-to-left for whitespaces
-    var i = s.len;
+    var rev_iter = mem.reverseIterator(s);
 
     // if the loop didn't broke, means it's all whitespaces.
     // if the loop didn't run at all, means it's empty string.
-    while (i > 0) : (i -= 1) {
-        if (!ascii.isWhitespace(s[i - 1])) break;
+    while (rev_iter.next()) |char| {
+        if (!ascii.isWhitespace(char)) break;
     } else return "Fine. Be that way!";
 
     // if we got here, this means char isn't whitespace.
 
-    // we need to check for overlapped patters.
-    var matcher: u2 = 0b00;
+    // we need to check for overlapped patterns, let's start with nothing.
+    var matcher = Matcher.nothing;
 
     // is char `?`?
-    if (s[i - 1] == '?') matcher |= 0b01;
+    if (s[rev_iter.index] == '?') matcher.observe_pattern(Matcher.question);
 
     // checking if char is alpha & upper.
     var hasAlpha = false;
-    while (i > 0) : (i -= 1) {
-        if (!ascii.isAlphabetic(s[i - 1])) continue else hasAlpha = true;
-        if (!ascii.isUpper(s[i - 1])) break;
-    } else if (hasAlpha) matcher |= 0b10;
+    while (rev_iter.next()) |char| {
+        if (!ascii.isAlphabetic(char)) continue else hasAlpha = true;
+        if (!ascii.isUpper(char)) break;
+    } else if (hasAlpha) matcher.observe_pattern(Matcher.yelling);
 
     return switch (matcher) {
-        0b01 => "Sure.",
-        0b10 => "Whoa, chill out!",
-        0b11 => "Calm down, I know what I'm doing!",
+        .question => "Sure.",
+        .yelling => "Whoa, chill out!",
+        .yellingAndQuestioning => "Calm down, I know what I'm doing!",
         else => "Whatever.",
     };
 }
