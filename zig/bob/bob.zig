@@ -34,8 +34,14 @@ pub fn response(s: []const u8) []const u8 {
     // checking if char is alpha & upper.
     var hasAlpha = false;
     while (rev_iter.next()) |char| {
-        if (!ascii.isAlphabetic(char)) continue else hasAlpha = true;
-        if (!ascii.isUpper(char)) break;
+        switch (char) {
+            'A'...'Z' => {
+                hasAlpha = true;
+                continue;
+            },
+            'a'...'z' => break,
+            else => continue,
+        }
     } else if (hasAlpha) matcher.observe_pattern(Matcher.yelling);
 
     return switch (matcher) {
