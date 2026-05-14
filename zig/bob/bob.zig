@@ -40,9 +40,11 @@ pub fn response(s: []const u8) []const u8 {
     }
 
     return switch (matcher) {
-        // to answer "Sure." 1) must be q 2) NAND u and a
-        .{ .w = false, .u = false, .a = true or false, .q = true } => "Sure.",
-        .{ .w = false, .u = true or false, .a = false, .q = true } => "Sure.",
+        .{ .w = false, .u = false, .a = true, .q = true } => "Sure.",
+        .{ .w = false, .u = true, .a = false, .q = true } => "Sure.",
+        // the following combination is impossible to get.
+        .{ .w = false, .u = false, .a = false, .q = true } => unreachable,
+
         .{ .w = false, .u = true, .a = true, .q = true } => "Calm down, I know what I'm doing!",
         .{ .w = false, .u = true, .a = true, .q = false } => "Whoa, chill out!",
         // to answer "Fine." must be similar to the first assumption
