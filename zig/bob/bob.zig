@@ -11,15 +11,25 @@ const Matcher = packed struct(u4) {
 
 pub fn response(s: []const u8) []const u8 {
     // matcher start assuming that the text is:
-    //  - non-alhph
+    //  - not a question
+    //  - non-alpha
     //  - all-upper
     //  - whitespace
     var matcher = Matcher{ .w = true, .a = false, .q = false, .u = true };
 
     for (s) |char| {
         switch (char) {
-            'A'...'Z' => matcher = Matcher{ .a = true, .q = false, .w = false, .u = matcher.u },
-            'a'...'z' => matcher = Matcher{ .a = true, .q = false, .w = false, .u = false },
+            'A'...'Z' => {
+                matcher.a = true;
+                matcher.q = false;
+                matcher.w = false;
+            },
+            'a'...'z' => {
+                matcher.a = true;
+                matcher.u = false;
+                matcher.q = false;
+                matcher.w = false;
+            },
             '?' => matcher.q = true,
             ' ', '\t'...'\r' => continue,
             else => {
@@ -30,22 +40,12 @@ pub fn response(s: []const u8) []const u8 {
     }
 
     return switch (matcher) {
-        // to answer "Sure."
-        //  - must be q
-        //  - NAND u and a
-        .{ .w = false, .u = false, .a = false, .q = true } => "Sure.",
-        .{ .w = false, .u = false, .a = true, .q = true } => "Sure.",
-        .{ .w = false, .u = true, .a = false, .q = true } => "Sure.",
-
+        // to answer "Sure." 1) must be q 2) NAND u and a
+        .{ .w = false, .u = false, .a = true or false, .q = true } => "Sure.",
+        .{ .w = false, .u = true or false, .a = false, .q = true } => "Sure.",
         .{ .w = false, .u = true, .a = true, .q = true } => "Calm down, I know what I'm doing!",
-
         .{ .w = false, .u = true, .a = true, .q = false } => "Whoa, chill out!",
-
-        // to answer "Fine."
-        //  - must be w
-        //  - not a, and not q
-        //  - u can be both true and false
-        .{ .w = true, .u = false, .a = false, .q = false } => "Fine. Be that way!",
+        // to answer "Fine." must be similar to the first assumption
         .{ .w = true, .u = true, .a = false, .q = false } => "Fine. Be that way!",
 
         else => "Whatever.",
