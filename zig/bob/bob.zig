@@ -1,53 +1,53 @@
-const mem = @import("std").mem;
-const ascii = @import("std").ascii;
-
-const Matcher = enum(usize) {
-    nothing = 0b00,
-    question = 0b01,
-    yelling = 0b10,
-    yellingAndQuestioning = 0b11,
-
-    fn observe_pattern(self: *Matcher, value: Matcher) void {
-        // doing bitwise Or operation.
-        self.* = @enumFromInt(@intFromEnum(self.*) | @intFromEnum(value));
-    }
+const Matcher = packed struct(u4) {
+    /// input has Alphabetical letters
+    a: bool,
+    /// input has possible UPPER CASE letters
+    u: bool,
+    /// the last non-whitespace character is `?`
+    q: bool,
+    /// input only has whitespace and no letters
+    w: bool,
 };
 
 pub fn response(s: []const u8) []const u8 {
-    // checking `s` right-to-left for whitespaces
-    var rev_iter = mem.reverseIterator(s);
+    // matcher start assuming that the text is:
+    //  - non-alhph
+    //  - all-upper
+    //  - whitespace
+    var matcher = Matcher{ .w = true, .a = false, .q = false, .u = true };
 
-    // if the loop didn't broke, means it's all whitespaces.
-    // if the loop didn't run at all, means it's empty string.
-    while (rev_iter.next()) |char| {
-        if (!ascii.isWhitespace(char)) break;
-    } else return "Fine. Be that way!";
-
-    // if we got here, this means char isn't whitespace.
-
-    // we need to check for overlapped patterns, let's start with nothing.
-    var matcher = Matcher.nothing;
-
-    // is char `?`?
-    if (s[rev_iter.index] == '?') matcher.observe_pattern(Matcher.question);
-
-    // checking if char is alpha & upper.
-    var hasAlpha = false;
-    while (rev_iter.next()) |char| {
+    for (s) |char| {
         switch (char) {
-            'A'...'Z' => {
-                hasAlpha = true;
-                continue;
+            'A'...'Z' => matcher = Matcher{ .a = true, .q = false, .w = false, .u = matcher.u },
+            'a'...'z' => matcher = Matcher{ .a = true, .q = false, .w = false, .u = false },
+            '?' => matcher.q = true,
+            ' ', '\t'...'\r' => continue,
+            else => {
+                matcher.q = false;
+                matcher.w = false;
             },
-            'a'...'z' => break,
-            else => continue,
         }
-    } else if (hasAlpha) matcher.observe_pattern(Matcher.yelling);
+    }
 
     return switch (matcher) {
-        .question => "Sure.",
-        .yelling => "Whoa, chill out!",
-        .yellingAndQuestioning => "Calm down, I know what I'm doing!",
+        // to answer "Sure."
+        //  - must be q
+        //  - NAND u and a
+        .{ .w = false, .u = false, .a = false, .q = true } => "Sure.",
+        .{ .w = false, .u = false, .a = true, .q = true } => "Sure.",
+        .{ .w = false, .u = true, .a = false, .q = true } => "Sure.",
+
+        .{ .w = false, .u = true, .a = true, .q = true } => "Calm down, I know what I'm doing!",
+
+        .{ .w = false, .u = true, .a = true, .q = false } => "Whoa, chill out!",
+
+        // to answer "Fine."
+        //  - must be w
+        //  - not a, and not q
+        //  - u can be both true and false
+        .{ .w = true, .u = false, .a = false, .q = false } => "Fine. Be that way!",
+        .{ .w = true, .u = true, .a = false, .q = false } => "Fine. Be that way!",
+
         else => "Whatever.",
     };
 }
