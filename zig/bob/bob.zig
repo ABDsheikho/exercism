@@ -30,7 +30,10 @@ pub fn response(s: []const u8) []const u8 {
                 matcher.q = false;
                 matcher.w = false;
             },
-            '?' => matcher.q = true,
+            '?' => {
+                matcher.q = true;
+                matcher.w = false;
+            },
             ' ', '\t'...'\r' => continue,
             else => {
                 matcher.q = false;
@@ -47,9 +50,14 @@ pub fn response(s: []const u8) []const u8 {
 
         .{ .w = false, .u = true, .a = true, .q = true } => "Calm down, I know what I'm doing!",
         .{ .w = false, .u = true, .a = true, .q = false } => "Whoa, chill out!",
-        // to answer "Fine." must be similar to the first assumption
+        // to answer "Fine." must be equal to the first assumption
         .{ .w = true, .u = true, .a = false, .q = false } => "Fine. Be that way!",
 
         else => "Whatever.",
     };
+}
+
+test "all question marks" {
+    const std = @import("std");
+    try std.testing.expectEqualStrings("Sure.", response("???"));
 }
