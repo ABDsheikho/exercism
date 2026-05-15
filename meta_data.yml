@@ -390,6 +390,6 @@ zig:
   space-age:
     iteration: 2
   sieve:
-    iteration: 0
+    iteration: 1
   triangle:
     iteration: 2
