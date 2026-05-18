@@ -1,17 +1,15 @@
 const std = @import("std");
 
-pub fn primes(buffer: []u32, comptime limit: u12) []u32 {
-    var prime_numbers: std.ArrayList(u32) = .initBuffer(buffer);
-
+pub fn primes(buffer: []u32, limit: u12) []u32 {
     // sanity check
-    switch (limit) {
-        0, 1 => return &.{},
-        // append `2` manually, since the rest doesn't account for it.
-        else => prime_numbers.appendAssumeCapacity(2),
-    }
+    if (limit < 2) return buffer[0..0];
+
+    var prime_numbers: std.ArrayList(u32) = .initBuffer(buffer);
+    // append `2` manually, since the rest doesn't account for it.
+    prime_numbers.appendAssumeCapacity(2);
 
     // bit-set mapped to odd numbers
-    var is_odd_and_prime: std.StaticBitSet(limit / 2 + 1) = .initFull();
+    var is_odd_and_prime: std.StaticBitSet(std.math.maxInt(@TypeOf(limit))) = .full;
     // indices are mapped to odd numbers.
     // 0 -> 1
     // 1 -> 3
@@ -28,7 +26,7 @@ pub fn primes(buffer: []u32, comptime limit: u12) []u32 {
 
         var rm_idx = nextTarget(idx);
 
-        while (rm_idx <= limit / 2) : (rm_idx += value) {
+        while (rm_idx <= lmt_idx) : (rm_idx += value) {
             is_odd_and_prime.unset(rm_idx);
         }
     }
@@ -47,12 +45,13 @@ fn setIndex(value: u32) u32 {
 }
 
 /// Get the next _undesired_ number from index,
-/// this is equivalent of the squire of value.
+/// this is equivalent of the square of value.
 fn nextTarget(index: u32) u32 {
     return (2 * index * index) + (2 * index);
 }
 
-// edge-case test
+// a collection of edge-case tests
+
 test "integer overflow" {
     var buffer: [1000]u32 = undefined;
     _ = primes(&buffer, std.math.maxInt(u12));
@@ -60,5 +59,16 @@ test "integer overflow" {
 
 test "zero is empty" {
     var buffer: [1000]u32 = undefined;
-    _ = primes(&buffer, 0);
+    const actual = primes(&buffer, 0);
+    const expected: []const u32 = &.{};
+    try std.testing.expectEqualSlices(u32, expected, actual);
+}
+
+test "limit is run time known" {
+    var buffer: [100]u32 = undefined;
+    var runtime_known_limit: u12 = 0;
+    runtime_known_limit = 17;
+    const actual = primes(&buffer, runtime_known_limit);
+    const expected: []const u32 = &.{ 2, 3, 5, 7, 11, 13, 17 };
+    try std.testing.expectEqualSlices(u32, expected, actual);
 }
