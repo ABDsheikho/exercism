@@ -1,32 +1,64 @@
 const std = @import("std");
 
-pub fn primes(buffer: []u32, limit: u12) []u32 {
-    const sieve_size = std.math.maxInt(@TypeOf(limit));
-    var is_prime = std.bit_set.IntegerBitSet(sieve_size).full;
-
+pub fn primes(buffer: []u32, comptime limit: u12) []u32 {
     var prime_numbers: std.ArrayList(u32) = .initBuffer(buffer);
 
-    // define indices.
-    var idx: u32 = 1; // indices are down-shifted by one. 1 -> 2, 2 -> 3, etc.
-    var og_idx: u32 = undefined; // define it here, mutate it later.
+    // sanity check
+    switch (limit) {
+        0, 1 => return &.{},
+        // append `2` manually, since the rest doesn't account for it.
+        else => prime_numbers.appendAssumeCapacity(2),
+    }
 
-    while (idx < limit) : (idx += 1) {
-        if (!is_prime.isSet(idx)) continue;
+    // bit-set mapped to odd numbers
+    var is_odd_and_prime: std.StaticBitSet(limit / 2 + 1) = .initFull();
+    // indices are mapped to odd numbers.
+    // 0 -> 1
+    // 1 -> 3
+    // 2 -> 5
+    var idx: u32 = 1; // let's start with the index of value `3`.
 
-        og_idx = idx + 1; // original index, shifted-up.
+    const lmt_idx = setIndex(limit);
 
-        prime_numbers.appendAssumeCapacity(og_idx);
+    while (idx <= lmt_idx) : (idx += 1) {
+        if (!is_odd_and_prime.isSet(idx)) continue;
 
-        var rm_idx = og_idx * og_idx - 1; // start removing from next squired-index, and shift it down.
-        while (rm_idx < limit) : (rm_idx += og_idx) {
-            is_prime.unset(rm_idx);
+        const value: u32 = getValue(idx);
+        prime_numbers.appendAssumeCapacity(value);
+
+        var rm_idx = nextTarget(idx);
+
+        while (rm_idx <= limit / 2) : (rm_idx += value) {
+            is_odd_and_prime.unset(rm_idx);
         }
     }
 
     return prime_numbers.items;
 }
 
+/// Get the corresponding value from index
+fn getValue(index: u32) u32 {
+    return (2 * index) + 1;
+}
+
+/// Set the index for a given value
+fn setIndex(value: u32) u32 {
+    return (value - 1) / 2;
+}
+
+/// Get the next _undesired_ number from index,
+/// this is equivalent of the squire of value.
+fn nextTarget(index: u32) u32 {
+    return (2 * index * index) + (2 * index);
+}
+
+// edge-case test
 test "integer overflow" {
     var buffer: [1000]u32 = undefined;
     _ = primes(&buffer, std.math.maxInt(u12));
+}
+
+test "zero is empty" {
+    var buffer: [1000]u32 = undefined;
+    _ = primes(&buffer, 0);
 }
