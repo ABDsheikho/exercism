@@ -17,7 +17,7 @@ pub fn primes(buffer: []u32, limit: u12) []u32 {
     // 2 -> 5
     var idx: u32 = 1; // let's start with the index of value `3`.
 
-    const lmt_idx = toIndex(limit);
+    const lmt_idx = (limit - 1) / 2; // index-from-value?! This should be illegal!
 
     while (idx <= lmt_idx) : (idx += 1) {
         if (!is_odd_and_prime.isSet(idx)) continue;
@@ -46,30 +46,13 @@ fn valueFromIndex(index: u32) u32 {
     return (2 * index) + 1;
 }
 
-/// Set the index for a given value
-///
-/// Odd-numbers represented correctly.
-/// Even-numbers truncated by half!
-///
-/// | val | idx |
-/// |-----|-----|
-/// |  1  |  0  |
-/// |  2  |  0  | !! Even-numbers mapped down
-/// |  3  |  1  |
-/// |  4  |  1  |
-/// |  5  |  2  |
-fn toIndex(value: u32) u32 {
-    return (value - 1) / 2;
-    // return (value / 2) - 1;
-}
-
 /// Get the next _undesired_ number from index,
 /// this is equivalent of the square of value.
 fn nextTarget(index: u32) u32 {
     return (2 * index * index) + (2 * index);
 }
 
-// a collection of edge-case tests
+// a collection of tests
 
 test "integer overflow" {
     var buffer: [1000]u32 = undefined;
@@ -92,45 +75,12 @@ test "limit is run time known" {
     try std.testing.expectEqualSlices(u32, expected, actual);
 }
 
-test "index 2 -> value 5" {
-    const expected: u32 = 5;
-    const actual: u32 = valueFromIndex(2);
-    try std.testing.expectEqual(expected, actual);
-}
-test "index 3 -> value 7" {
-    const expected: u32 = 7;
-    const actual: u32 = valueFromIndex(3);
-    try std.testing.expectEqual(expected, actual);
-}
-test "value 5 -> index 2" {
-    const expected: u32 = 2;
-    const actual: u32 = toIndex(5);
-    try std.testing.expectEqual(expected, actual);
-}
-test "value 6 -> index 2" {
-    const expected: u32 = 3;
-    const actual: u32 = toIndex(7);
-    try std.testing.expectEqual(expected, actual);
-}
-test "value 7 -> index 3" {
-    const expected: u32 = 3;
-    const actual: u32 = toIndex(7);
-    try std.testing.expectEqual(expected, actual);
-}
-test "index -> value -> index, is preserved" {
-    const expected: u32 = 8;
-    const actual: u32 = toIndex(valueFromIndex(expected));
-    try std.testing.expectEqual(expected, actual);
-}
-test "odd-value -> index -> value, number is preserved" {
-    const number: u32 = 7;
-    const expected: u32 = number;
-    const actual: u32 = valueFromIndex(toIndex(number));
-    try std.testing.expectEqual(expected, actual);
-}
-test "even-value -> index -> value, number is truncated by half!" {
-    const number: u32 = 8;
-    const expected: u32 = number - 1;
-    const actual: u32 = valueFromIndex(toIndex(number));
-    try std.testing.expectEqual(expected, actual);
+test "indices generate correct value" {
+    var idx: u32 = 0;
+    var expected: u32 = 1;
+    while (expected < 42) : (expected += 2) {
+        const actual: u32 = valueFromIndex(idx);
+        try std.testing.expectEqual(expected, actual);
+        idx += 1;
+    }
 }
