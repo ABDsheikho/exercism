@@ -393,3 +393,5 @@ zig:
     iteration: 7
   triangle:
     iteration: 2
+  square-root:
+    iteration: 0
