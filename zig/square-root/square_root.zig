@@ -1,17 +1,14 @@
 const std = @import("std");
 
-const tolerence: f32 = 0.9;
-
 pub fn squareRoot(radicand: usize) usize {
-    var x: f32 = @floatFromInt(radicand); // 4
-    var delta: f32 = 1;
-    while (delta > tolerence) : (x -= delta) {
-        const y = x * x - @as(f32, @floatFromInt(radicand));
+    var x: usize = radicand;
+    var delta: usize = 1;
+    while (delta > 0) : (x -= delta) {
+        const y = x * x - radicand;
         if (y == 0) break;
-        const m = 2 * x;
-        delta = y / m;
-    }
-    return @intFromFloat(x);
+        delta = y / (2 * x);
+    } else x -= 1;
+    return x;
 }
 
 test "root of 0" {
