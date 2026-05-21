@@ -395,3 +395,5 @@ zig:
     iteration: 2
   square-root:
     iteration: 3
+  sum-of-multiples:
+    iteration: 0
