@@ -1,18 +1,13 @@
-const std = @import("std");
-
 pub fn squareRoot(radicand: usize) usize {
-    var x: usize = radicand;
+    switch (radicand) {
+        0, 1 => return radicand,
+        else => {},
+    }
+    // Halley's method
+    var x: usize = radicand / 2;
     var delta: usize = 1;
     while (delta > 0) : (x -= delta) {
-        const y = x * x - radicand;
-        if (y == 0) break;
-        delta = y / (2 * x);
-    } else x -= 1;
+        delta = (2 * x * x - 2 * radicand) / (3 * x + radicand / x);
+    }
     return x;
-}
-
-test "root of 0" {
-    const expected: usize = 0;
-    const actual = squareRoot(0);
-    try std.testing.expectEqual(expected, actual);
 }
