@@ -394,4 +394,4 @@ zig:
   triangle:
     iteration: 2
   square-root:
-    iteration: 0
+    iteration: 1
